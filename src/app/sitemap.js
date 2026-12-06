@@ -1,9 +1,9 @@
-import { SITE_URL } from '@/data/catalog';
+import { CANONICAL_HOME_URL } from '@/data/catalog';
 
 export default function sitemap() {
   return [
     {
-      url: SITE_URL,
+      url: CANONICAL_HOME_URL,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,

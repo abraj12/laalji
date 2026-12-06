@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowRight, Award, Factory, Phone } from 'lucide-react';
-import { PHONE_RAW } from '@/data/catalog';
+import { ArrowRight, CupSoda, Factory, Phone } from 'lucide-react';
+import { PHONE_DISPLAY, PHONE_HREF } from '@/data/catalog';
 import { scrollToSection } from '@/lib/scroll';
 
 export default function Hero() {
@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-[-2]">
         <Image
           src="/factory_hero_bg.png"
-          alt="Laalji Associates automated paper cup manufacturing factory in Gorakhpur"
+          alt="Laalji Associates paper cup manufacturing factory floor in Gorakhpur"
           fill
           priority
           sizes="100vw"
@@ -24,29 +24,29 @@ export default function Hero() {
         />
       </div>
 
-      {/* Editorial dark scrim for legible typography */}
-      <div className="absolute inset-0 z-[-1] bg-gradient-to-r from-[#140707]/95 via-[#180808]/86 to-[#450a0a]/60" />
+      {/* Scrim for legible foreground typography */}
+      <div className="absolute inset-0 z-[-1] bg-gradient-to-r from-[#111915]/95 via-[#131d18]/85 to-[#1f6b4f]/45" />
       <div className="absolute inset-0 z-[-1] bg-gradient-to-t from-black/55 via-transparent to-black/35" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <div className="flex flex-col items-start max-w-3xl min-w-0">
           <div
             data-hero-stagger
-            className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-white/10 text-red-200 text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase border border-white/15 mb-6 sm:mb-7 max-w-full"
+            className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-white/10 text-emerald-100 text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase border border-white/15 mb-6 sm:mb-7 max-w-full"
           >
-            <Factory size={14} className="text-red-400 shrink-0" />
-            <span className="truncate">Paper Cup Manufacturer — Gorakhpur, UP</span>
+            <Factory size={14} className="text-emerald-300 shrink-0" />
+            <span className="leading-snug">
+              Paper Cup Manufacturer — Gorakhpur, UP
+            </span>
           </div>
 
           <div data-hero-stagger className="w-full min-w-0">
-            <h1 className="text-[2.35rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] font-extrabold text-white leading-[0.98] tracking-tight mb-4 break-words">
+            <h1 className="text-[2.35rem] sm:text-6xl md:text-7xl lg:text-[5rem] font-extrabold text-white leading-[0.98] tracking-tight mb-4 break-words">
               LAALJI
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-orange-300 mt-1">
-                ASSOCIATES
-              </span>
+              <span className="block text-emerald-300 mt-1">ASSOCIATES</span>
             </h1>
-            <p className="font-mono text-red-200/90 text-xs sm:text-sm font-semibold tracking-[0.2em] sm:tracking-[0.26em] uppercase mb-6 sm:mb-7">
-              Industrial Paper Cup Manufacturing • Est. Gorakhpur
+            <p className="font-mono text-stone-200/90 text-xs sm:text-sm font-semibold tracking-[0.2em] sm:tracking-[0.24em] uppercase mb-6 sm:mb-7">
+              Paper Cup &amp; Paper Glass Manufacturing • Gorakhpur
             </p>
           </div>
 
@@ -54,32 +54,28 @@ export default function Hero() {
             data-hero-stagger
             className="text-base sm:text-lg md:text-xl text-stone-200 mb-8 sm:mb-9 max-w-xl leading-relaxed"
           >
-            Gorakhpur&apos;s trusted paper cup factory supplying tea stalls,
-            hotels, caterers, and wholesale distributors across Uttar Pradesh
-            with{' '}
-            <strong className="text-white font-semibold">
-              food-grade disposable paper cups
-            </strong>{' '}
-            at factory-direct pricing.
+            Paper cup manufacturing unit at Rajendra Nagar, Gorakhpur,
+            supplying disposable paper cups in six standard sizes for tea
+            stalls, cafés, hotels, caterers, and wholesale buyers.
           </p>
 
-          {/* 80ml Flagship Highlight */}
+          {/* Core Size Range Highlight */}
           <div
             data-hero-stagger
-            className="flex items-center gap-4 bg-[#260b0b]/85 border border-white/20 rounded-2xl px-4 sm:px-5 py-4 mb-8 sm:mb-9 w-full max-w-md min-w-0"
+            className="flex items-center gap-4 bg-[#17211d]/90 border border-white/20 rounded-2xl px-4 sm:px-5 py-4 mb-8 sm:mb-9 w-full max-w-md min-w-0"
           >
-            <div className="bg-red-600 p-2.5 rounded-xl shrink-0 text-white">
-              <Award size={22} />
+            <div className="bg-[#1f6b4f] p-2.5 rounded-xl shrink-0 text-white">
+              <CupSoda size={22} />
             </div>
             <div className="min-w-0">
-              <p className="font-mono text-amber-300 text-[11px] font-semibold tracking-[0.16em] uppercase">
-                Highest Selling Product
+              <p className="font-mono text-emerald-300 text-[11px] font-semibold tracking-[0.16em] uppercase">
+                Standard Manufacturing Range
               </p>
-              <p className="text-white text-lg sm:text-2xl font-bold leading-tight mt-0.5">
-                80 ML Chai / Tea Cup
+              <p className="text-white text-lg sm:text-xl font-bold leading-tight mt-0.5">
+                50 ml to 250 ml Paper Cups
               </p>
               <p className="text-stone-300 text-xs mt-0.5">
-                Daily staple across tea stalls, cafés, and bulk caterers
+                Tea, coffee, catering, and cold beverage capacities
               </p>
             </div>
           </div>
@@ -95,57 +91,57 @@ export default function Hero() {
                 e.preventDefault();
                 scrollToSection('#products');
               }}
-              className="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-brand-red hover:bg-brand-red-dark text-white px-7 py-4 rounded-xl font-bold text-base transition-colors shadow-lg shadow-red-950/40 tracking-wide group"
+              className="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-[#1f6b4f] hover:bg-[#18563f] text-white px-7 py-4 rounded-xl font-bold text-base transition-colors shadow-lg tracking-wide group"
             >
-              View All Cup Sizes
+              <span>Browse Cup Catalogue</span>
               <ArrowRight
                 size={19}
                 className="group-hover:translate-x-1 transition-transform"
               />
             </a>
             <a
-              href={`tel:${PHONE_RAW}`}
+              href={PHONE_HREF}
               className="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-7 py-4 rounded-xl font-bold text-base transition-colors font-mono"
             >
-              <Phone size={18} className="text-red-400 shrink-0" />
-              <span>+91 {PHONE_RAW}</span>
+              <Phone size={18} className="text-emerald-300 shrink-0" />
+              <span>{PHONE_DISPLAY}</span>
             </a>
           </div>
 
-          {/* Key Capacity Metrics (Flex container) */}
+          {/* Verified Summary Metrics */}
           <dl
             data-hero-stagger
             className="mt-12 sm:mt-14 w-full flex flex-wrap gap-x-8 gap-y-5 border-t border-white/15 pt-8 max-w-xl"
           >
             <div className="flex-1 min-w-[96px]">
               <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold">
-                Annual Output
+                Capacities
               </dt>
-              <dd className="font-mono text-red-400 font-bold text-2xl sm:text-3xl mt-1">
-                100M+
-              </dd>
-            </div>
-            <div className="flex-1 min-w-[96px]">
-              <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold">
-                Standard Sizes
-              </dt>
-              <dd className="font-mono text-white font-bold text-2xl sm:text-3xl mt-1">
+              <dd className="font-mono text-emerald-300 font-bold text-2xl sm:text-3xl mt-1">
                 6 Sizes
               </dd>
             </div>
             <div className="flex-1 min-w-[96px]">
               <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold">
-                Direct Dispatch
+                Cup Range
               </dt>
-              <dd className="font-mono text-amber-300 font-bold text-2xl sm:text-3xl mt-1">
-                Bulk Ready
+              <dd className="font-mono text-white font-bold text-2xl sm:text-3xl mt-1">
+                50–250 ml
+              </dd>
+            </div>
+            <div className="flex-1 min-w-[96px]">
+              <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold">
+                Mon – Sat
+              </dt>
+              <dd className="font-mono text-stone-100 font-bold text-2xl sm:text-3xl mt-1">
+                8 AM – 7 PM
               </dd>
             </div>
           </dl>
         </div>
       </div>
 
-      {/* Clean angled divider */}
+      {/* Clean angled divider matching catalogue background */}
       <div className="absolute bottom-[-1px] left-0 right-0 w-full overflow-hidden leading-[0] z-[1]">
         <svg
           className="relative block w-full h-[48px] sm:h-[64px] md:h-[84px]"
@@ -154,7 +150,7 @@ export default function Hero() {
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path d="M1200 120L0 120L0 0L1200 120Z" className="fill-[#f8faf5]" />
+          <path d="M1200 120L0 120L0 0L1200 120Z" className="fill-[#f7f8f6]" />
         </svg>
       </div>
     </section>

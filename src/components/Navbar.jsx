@@ -45,7 +45,7 @@ export default function Navbar() {
         aria-label="Primary Navigation"
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
           isScrolled || isMobileMenuOpen
-            ? 'bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm py-2.5'
+            ? 'bg-white/95 backdrop-blur-md border-b border-[var(--border)] shadow-sm py-2.5'
             : 'bg-gradient-to-b from-black/60 to-transparent py-4'
         }`}
       >
@@ -58,7 +58,11 @@ export default function Navbar() {
             >
               <div className="flex items-center leading-none">
                 <span
-                  className="text-3xl sm:text-4xl font-normal text-brand-red font-pacifico tracking-tight"
+                  className={`text-3xl sm:text-4xl font-normal font-pacifico tracking-tight transition-colors ${
+                    isScrolled || isMobileMenuOpen
+                      ? 'text-[var(--accent)]'
+                      : 'text-emerald-300'
+                  }`}
                   style={{ fontFamily: 'var(--font-pacifico)' }}
                 >
                   LA
@@ -67,7 +71,7 @@ export default function Navbar() {
                   <span
                     className={`text-sm font-extrabold tracking-[0.14em] uppercase leading-none transition-colors ${
                       isScrolled || isMobileMenuOpen
-                        ? 'text-brand-blue'
+                        ? 'text-[var(--text-primary)]'
                         : 'text-white'
                     }`}
                   >
@@ -76,8 +80,8 @@ export default function Navbar() {
                   <span
                     className={`text-[10px] font-bold tracking-[0.18em] uppercase leading-tight mt-0.5 ${
                       isScrolled || isMobileMenuOpen
-                        ? 'text-brand-red'
-                        : 'text-red-300'
+                        ? 'text-[var(--accent)]'
+                        : 'text-emerald-200'
                     }`}
                   >
                     Associates
@@ -95,7 +99,7 @@ export default function Navbar() {
                       onClick={(e) => handleNavClick(e, link.href)}
                       className={`text-sm font-semibold tracking-wide transition-colors whitespace-nowrap ${
                         isScrolled
-                          ? 'text-stone-700 hover:text-brand-red'
+                          ? 'text-[var(--text-secondary)] hover:text-[var(--accent)]'
                           : 'text-white/90 hover:text-white'
                       }`}
                     >
@@ -108,10 +112,10 @@ export default function Navbar() {
                 href={BULK_QUOTE_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-dark text-white px-5 py-2.5 rounded-xl font-bold transition-colors shadow-sm text-xs tracking-wider uppercase whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white px-5 py-2.5 rounded-xl font-bold transition-colors shadow-sm text-xs tracking-wider uppercase whitespace-nowrap shrink-0"
               >
                 <MessageSquare size={15} />
-                Get Bulk Quote
+                Request Bulk Quote
               </a>
             </div>
 
@@ -121,7 +125,7 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen((prev) => !prev)}
                 className={`p-2 rounded-lg transition-colors ${
                   isScrolled || isMobileMenuOpen
-                    ? 'text-stone-900'
+                    ? 'text-[var(--text-primary)]'
                     : 'text-white'
                 }`}
                 aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -134,14 +138,14 @@ export default function Navbar() {
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white fixed inset-x-0 top-[62px] h-[calc(100dvh-62px)] overflow-y-auto px-6 py-8 border-t border-stone-200 flex flex-col justify-between">
+          <div className="md:hidden bg-white fixed inset-x-0 top-[62px] h-[calc(100dvh-62px)] overflow-y-auto px-6 py-8 border-t border-[var(--border)] flex flex-col justify-between">
             <ul className="flex flex-col gap-5 text-center pt-4">
               {NAV_LINKS.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="text-2xl font-bold text-stone-900 hover:text-brand-red transition-colors block py-1"
+                    className="text-2xl font-bold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors block py-1"
                   >
                     {link.name}
                   </a>
@@ -154,10 +158,10 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full max-w-sm inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-red-dark text-white text-sm px-6 py-4 rounded-xl font-bold shadow-md uppercase tracking-wide"
+                className="w-full max-w-sm inline-flex items-center justify-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm px-6 py-4 rounded-xl font-bold shadow-md uppercase tracking-wide"
               >
                 <MessageSquare size={18} />
-                Get Bulk Quote on WhatsApp
+                Request Bulk Quote on WhatsApp
               </a>
             </div>
           </div>

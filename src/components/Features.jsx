@@ -1,25 +1,25 @@
 'use client';
 
-import { CupSoda, ShieldCheck, Truck } from 'lucide-react';
+import { CupSoda, Factory, PhoneCall } from 'lucide-react';
 
 const FEATURES = [
   {
     icon: CupSoda,
     title: '6 Standard Sizes',
     description:
-      '50ml, 80ml, 100ml, 150ml, 210ml, 250ml, plus custom dimensions on bulk order.',
+      '50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml capacities, plus custom runs for bulk orders.',
   },
   {
-    icon: ShieldCheck,
-    title: '100% Quality Assured',
+    icon: Factory,
+    title: 'Automated Forming',
     description:
-      'Automated, hygienic food-grade manufacturing ensuring leak-proof strength.',
+      'Dedicated cup-forming machinery in Gorakhpur for consistent sizing and clean finishing.',
   },
   {
-    icon: Truck,
-    title: 'Fast Bulk Delivery',
+    icon: PhoneCall,
+    title: 'Direct Wholesale Enquiries',
     description:
-      'High-speed production capacity built to fulfill distributor orders on schedule.',
+      'Speak directly with our Gorakhpur facility for commercial and distributor quotations.',
   },
 ];
 
@@ -27,7 +27,7 @@ export default function Features() {
   return (
     <section
       aria-label="Manufacturing Highlights"
-      className="bg-brand-bg py-12 sm:py-16 lg:py-20 relative z-10 -mt-6 sm:-mt-10 lg:-mt-14"
+      className="bg-[var(--catalogue-bg)] py-12 sm:py-16 lg:py-20 relative z-10 -mt-6 sm:-mt-10 lg:-mt-14"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
@@ -40,15 +40,15 @@ export default function Features() {
               <div
                 key={feature.title}
                 data-stagger-item
-                className="w-full md:flex-1 min-w-0 bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow duration-300 border border-stone-200/80 flex flex-col items-start"
+                className="w-full md:flex-1 min-w-0 bg-[var(--surface)] rounded-[var(--radius-card)] p-6 sm:p-8 shadow-[var(--shadow-card)] border border-[var(--border)] flex flex-col items-start"
               >
-                <div className="w-12 h-12 bg-red-50 text-brand-red rounded-xl flex items-center justify-center mb-5 border border-red-100 shrink-0">
-                  <Icon size={24} />
+                <div className="w-12 h-12 bg-[var(--accent-soft)] text-[var(--accent)] rounded-xl flex items-center justify-center mb-5 border border-[var(--border)] shrink-0">
+                  <Icon size={22} />
                 </div>
-                <h2 className="text-xl font-bold text-stone-900 mb-2.5">
+                <h2 className="text-xl font-bold text-[var(--text-primary)] mb-2.5">
                   {feature.title}
                 </h2>
-                <p className="text-stone-600 leading-relaxed text-sm sm:text-base">
+                <p className="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
                   {feature.description}
                 </p>
               </div>

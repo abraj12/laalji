@@ -3,10 +3,10 @@ export default function manifest() {
     name: 'Laalji Associates — Paper Cup Manufacturing',
     short_name: 'Laalji Associates',
     description:
-      'Paper cup manufacturing factory in Gorakhpur supplying 50ml, 80ml, 100ml, 150ml, 210ml, and 250ml food-grade disposable paper cups.',
+      'Paper cup manufacturing factory in Gorakhpur supplying 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml disposable paper cups.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#f8faf5',
-    theme_color: '#dc2626',
+    background_color: '#f7f8f6',
+    theme_color: '#1f6b4f',
   };
 }

@@ -1,12 +1,14 @@
 'use client';
 
-import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUp, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import {
+  BULK_QUOTE_WHATSAPP_URL,
+  BUSINESS_ADDRESS,
+  BUSINESS_NAME,
   EMAIL_ADDRESS,
+  EMAIL_HREF,
   PHONE_DISPLAY,
-  PHONE_RAW,
-  PRODUCTS,
-  buildWhatsAppUrl,
+  PHONE_HREF,
 } from '@/data/catalog';
 import { scrollToSection } from '@/lib/scroll';
 
@@ -20,7 +22,6 @@ const QUICK_LINKS = [
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const flagshipCup = PRODUCTS.find((p) => p.isTop) ?? PRODUCTS[1];
 
   const handleLinkClick = (e, href) => {
     e.preventDefault();
@@ -36,33 +37,36 @@ export default function Footer() {
             <div className="flex items-center gap-2 mb-5">
               <div className="flex flex-col items-start leading-none">
                 <span
-                  className="text-4xl font-normal text-red-500 font-pacifico tracking-tight"
+                  className="text-4xl font-normal text-emerald-400 font-pacifico tracking-tight"
                   style={{ fontFamily: 'var(--font-pacifico)' }}
                 >
                   Laalji
                 </span>
-                <span className="text-[10px] text-amber-300 font-bold tracking-[0.22em] uppercase mt-1">
+                <span className="text-[10px] text-stone-300 font-bold tracking-[0.22em] uppercase mt-1">
                   Associates
                 </span>
               </div>
             </div>
             <p className="text-stone-400 mb-5 max-w-md leading-relaxed text-sm">
-              Paper cup manufacturing factory in Gorakhpur supplying hygienic,
-              food-grade disposable paper cups for tea stalls, hospitality,
-              catering, and wholesale trade across Uttar Pradesh.
+              Paper cup manufacturing factory in Gorakhpur supplying disposable
+              paper cups across 50 ml to 250 ml capacities for tea stalls,
+              hospitality, catering, and wholesale trade in Uttar Pradesh.
             </p>
             <a
-              href={buildWhatsAppUrl(flagshipCup.whatsappMessage)}
+              href={BULK_QUOTE_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-red-950/50 hover:bg-red-900/50 transition-colors border border-red-800/60 rounded-xl p-4 max-w-sm w-full sm:w-auto"
+              className="inline-flex items-center gap-3 bg-[#1f6b4f]/30 hover:bg-[#1f6b4f]/50 transition-colors border border-[#1f6b4f]/60 rounded-xl px-4 py-3.5 max-w-sm w-full sm:w-auto"
             >
-              <p className="font-mono text-red-300 text-[11px] font-semibold uppercase tracking-[0.16em] mb-1">
-                Highest Selling • Direct Order
-              </p>
-              <p className="text-white font-bold text-sm sm:text-base">
-                80 ML Tea Cup — Order via WhatsApp
-              </p>
+              <MessageSquare size={18} className="text-emerald-300 shrink-0" />
+              <div>
+                <p className="font-mono text-emerald-300 text-[11px] font-semibold uppercase tracking-[0.14em]">
+                  Wholesale Enquiries
+                </p>
+                <p className="text-white font-bold text-sm sm:text-base">
+                  Request a Bulk Quote via WhatsApp
+                </p>
+              </div>
             </a>
           </div>
 
@@ -75,7 +79,7 @@ export default function Footer() {
                   <a
                     href={item.href}
                     onClick={(e) => handleLinkClick(e, item.href)}
-                    className="hover:text-red-400 transition-colors"
+                    className="hover:text-emerald-300 transition-colors"
                   >
                     {item.label}
                   </a>
@@ -91,31 +95,32 @@ export default function Footer() {
             </h4>
             <ul className="flex flex-col gap-4 text-sm">
               <li className="flex items-start gap-2.5 min-w-0">
-                <MapPin size={16} className="text-red-400 shrink-0 mt-0.5" />
+                <MapPin size={16} className="text-emerald-400 shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
-                  LAA LJI ASSOCIATES
+                  {BUSINESS_NAME}
                   <br />
                   Paper Cup Manufacturing
                   <br />
-                  Dwarikapuri Colony, Rajendra Nagar
+                  {BUSINESS_ADDRESS.streetAddress}
                   <br />
-                  Gorakhnath Road, Gorakhpur — 273015
+                  {BUSINESS_ADDRESS.addressLocality} —{' '}
+                  {BUSINESS_ADDRESS.postalCode}
                 </span>
               </li>
               <li className="flex items-center gap-2.5 min-w-0">
-                <Phone size={16} className="text-red-400 shrink-0" />
+                <Phone size={16} className="text-emerald-400 shrink-0" />
                 <a
-                  href={`tel:${PHONE_RAW}`}
-                  className="font-mono hover:text-red-400 transition-colors font-semibold"
+                  href={PHONE_HREF}
+                  className="font-mono hover:text-emerald-300 transition-colors font-semibold"
                 >
                   {PHONE_DISPLAY}
                 </a>
               </li>
               <li className="flex items-center gap-2.5 min-w-0">
-                <Mail size={16} className="text-red-400 shrink-0" />
+                <Mail size={16} className="text-emerald-400 shrink-0" />
                 <a
-                  href={`mailto:${EMAIL_ADDRESS}`}
-                  className="hover:text-red-400 transition-colors break-all"
+                  href={EMAIL_HREF}
+                  className="hover:text-emerald-300 transition-colors break-all"
                 >
                   {EMAIL_ADDRESS}
                 </a>
@@ -127,14 +132,14 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-stone-800 pt-7 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs sm:text-sm text-stone-500 text-center md:text-left">
-            &copy; {currentYear} LAA LJI Associates — Paper Cup Manufacturing,
-            Gorakhpur. All rights reserved.
+            &copy; {currentYear} {BUSINESS_NAME} — Paper Cup Manufacturing,{' '}
+            {BUSINESS_ADDRESS.addressLocality}. All rights reserved.
           </p>
 
           <button
             type="button"
             onClick={() => scrollToSection('#home')}
-            className="bg-brand-red hover:bg-brand-red-dark text-white p-3 rounded-full transition-colors flex items-center justify-center shadow-md shrink-0"
+            className="bg-[#1f6b4f] hover:bg-[#18563f] text-white p-3 rounded-full transition-colors flex items-center justify-center shadow-md shrink-0"
             aria-label="Scroll to top"
           >
             <ArrowUp size={18} />
@@ -149,7 +154,7 @@ export default function Footer() {
               href="https://algions.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white hover:text-red-400 font-semibold underline decoration-stone-600 underline-offset-4 transition-colors"
+              className="text-white hover:text-emerald-300 font-semibold underline decoration-stone-600 underline-offset-4 transition-colors"
             >
               ALGIONS AI LABS PRIVATE LIMITED
             </a>

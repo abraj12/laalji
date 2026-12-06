@@ -4,7 +4,7 @@ import {
   Pacifico,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
-import { SITE_URL } from '@/data/catalog';
+import { BUSINESS_NAME, CANONICAL_HOME_URL, SITE_URL } from '@/data/catalog';
 import './globals.css';
 
 const inter = Inter({
@@ -34,54 +34,53 @@ const pacifico = Pacifico({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Laalji Associates | Paper Cup Manufacturer in Gorakhpur',
-    template: '%s | Laalji Associates',
+    default: `${BUSINESS_NAME} | Paper Cup Manufacturer in Gorakhpur`,
+    template: `%s | ${BUSINESS_NAME}`,
   },
   description:
-    'Laalji Associates (LAA LJI Associates) is a disposable paper cup and paper glass manufacturing factory in Rajendra Nagar, Gorakhpur, Uttar Pradesh. Bulk factory-direct supply of 50ml, 80ml tea cups, 100ml coffee glasses, 150ml, 210ml, 250ml, and custom printed paper cups.',
+    'Laalji Associates is a disposable paper cup and paper glass manufacturing factory in Rajendra Nagar, Gorakhpur, Uttar Pradesh. Wholesale supply in 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml capacities.',
   keywords: [
     'Laalji Associates',
-    'LAA LJI Associates',
     'paper cup manufacturer in Gorakhpur',
     'paper glass factory Gorakhpur',
-    '80ml tea cup manufacturer',
+    '80 ml tea paper cup',
     'disposable paper cups Uttar Pradesh',
-    'chai paper cup wholesale Gorakhpur',
-    'custom printed paper cups India',
+    'wholesale paper cup supplier Gorakhpur',
+    'custom printed paper cups',
     'Rajendra Nagar Gorakhpur paper cup factory',
   ],
   authors: [
-    { name: 'Laalji Associates', url: SITE_URL },
+    { name: BUSINESS_NAME, url: CANONICAL_HOME_URL },
     { name: 'ALGIONS AI LABS PRIVATE LIMITED', url: 'https://algions.in' },
   ],
   creator: 'ALGIONS AI LABS PRIVATE LIMITED',
-  publisher: 'LAA LJI Associates',
+  publisher: BUSINESS_NAME,
   category: 'Manufacturing',
   alternates: {
-    canonical: '/',
+    canonical: CANONICAL_HOME_URL,
   },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: SITE_URL,
-    siteName: 'Laalji Associates',
-    title: 'Laalji Associates | Paper Cup Manufacturer in Gorakhpur',
+    url: CANONICAL_HOME_URL,
+    siteName: BUSINESS_NAME,
+    title: `${BUSINESS_NAME} | Paper Cup Manufacturer in Gorakhpur`,
     description:
-      'Gorakhpur’s trusted paper cup manufacturing factory. Factory-direct wholesale supply of 50ml, 80ml chai cups, 100ml, 150ml, 210ml, and 250ml disposable paper cups.',
+      'Paper cup and disposable paper glass manufacturing factory in Gorakhpur supplying 50 ml to 250 ml cups for wholesale and bulk buyers.',
     images: [
       {
         url: '/factory_hero_bg.png',
-        width: 1200,
-        height: 630,
-        alt: 'Laalji Associates Paper Cup Manufacturing Factory in Gorakhpur',
+        width: 1024,
+        height: 1024,
+        alt: 'Laalji Associates paper cup manufacturing facility in Gorakhpur',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Laalji Associates | Paper Cup Manufacturer in Gorakhpur',
+    title: `${BUSINESS_NAME} | Paper Cup Manufacturer in Gorakhpur`,
     description:
-      'Factory-direct paper cup manufacturing in Gorakhpur — 50ml to 250ml food-grade disposable cups and custom brand printing.',
+      'Disposable paper cup manufacturing in Gorakhpur — 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml wholesale catalogue.',
     images: ['/factory_hero_bg.png'],
   },
   robots: {
@@ -106,7 +105,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${pacifico.variable}`}
     >
-      <body className="antialiased selection:bg-red-600 selection:text-white">
+      <body className="antialiased selection:bg-[#1f6b4f] selection:text-white">
         {children}
       </body>
     </html>
