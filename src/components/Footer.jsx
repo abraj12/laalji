@@ -126,23 +126,10 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-stone-800 pt-7 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-center md:text-left flex flex-col gap-1 min-w-0">
-            <p className="text-xs sm:text-sm text-stone-500">
-              &copy; {currentYear} LAA LJI Associates — Paper Cup Manufacturing,
-              Gorakhpur. All rights reserved.
-            </p>
-            <p className="text-xs sm:text-sm text-stone-400">
-              Developed and managed by{' '}
-              <a
-                href="https://algions.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white hover:text-red-400 font-semibold underline decoration-stone-600 underline-offset-4 transition-colors"
-              >
-                ALGIONS AI LABS PRIVATE LIMITED
-              </a>
-            </p>
-          </div>
+          <p className="text-xs sm:text-sm text-stone-500 text-center md:text-left">
+            &copy; {currentYear} LAA LJI Associates — Paper Cup Manufacturing,
+            Gorakhpur. All rights reserved.
+          </p>
 
           <button
             type="button"
@@ -152,6 +139,21 @@ export default function Footer() {
           >
             <ArrowUp size={18} />
           </button>
+        </div>
+
+        {/* Centered Bottom Attribution */}
+        <div className="border-t border-stone-800/60 mt-6 pt-5 flex justify-center items-center text-center">
+          <p className="text-xs sm:text-sm text-stone-400">
+            Developed and managed by{' '}
+            <a
+              href="https://algions.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-red-400 font-semibold underline decoration-stone-600 underline-offset-4 transition-colors"
+            >
+              ALGIONS AI LABS PRIVATE LIMITED
+            </a>
+          </p>
         </div>
       </div>
     </footer>
