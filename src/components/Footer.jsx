@@ -28,11 +28,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-stone-950 text-stone-300 pt-16 pb-8 border-t border-stone-800">
+    <footer className="bg-stone-950 text-stone-300 pt-14 sm:pt-16 pb-8 border-t border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap gap-10 lg:gap-12 mb-12">
           {/* Brand Summary */}
-          <div className="lg:col-span-2">
+          <div className="w-full lg:w-1/2 min-w-0 flex flex-col items-start">
             <div className="flex items-center gap-2 mb-5">
               <div className="flex flex-col items-start leading-none">
                 <span
@@ -55,7 +55,7 @@ export default function Footer() {
               href={buildWhatsAppUrl(flagshipCup.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-red-950/50 hover:bg-red-900/50 transition-colors border border-red-800/60 rounded-xl p-4 max-w-sm"
+              className="inline-block bg-red-950/50 hover:bg-red-900/50 transition-colors border border-red-800/60 rounded-xl p-4 max-w-sm w-full sm:w-auto"
             >
               <p className="font-mono text-red-300 text-[11px] font-semibold uppercase tracking-[0.16em] mb-1">
                 Highest Selling • Direct Order
@@ -67,9 +67,9 @@ export default function Footer() {
           </div>
 
           {/* Quick Navigation */}
-          <div>
+          <div className="w-full sm:w-[calc(50%-1.25rem)] lg:w-1/4 min-w-0">
             <h4 className="text-white font-bold text-base mb-5">Quick Links</h4>
-            <ul className="space-y-3 text-sm">
+            <ul className="flex flex-col gap-3 text-sm">
               {QUICK_LINKS.map((item) => (
                 <li key={item.href}>
                   <a
@@ -85,12 +85,12 @@ export default function Footer() {
           </div>
 
           {/* Factory Address */}
-          <div>
+          <div className="w-full sm:w-[calc(50%-1.25rem)] lg:w-1/4 min-w-0">
             <h4 className="text-white font-bold text-base mb-5">
               Factory Address
             </h4>
-            <ul className="space-y-4 text-sm">
-              <li className="flex items-start gap-2.5">
+            <ul className="flex flex-col gap-4 text-sm">
+              <li className="flex items-start gap-2.5 min-w-0">
                 <MapPin size={16} className="text-red-400 shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
                   LAA LJI ASSOCIATES
@@ -102,7 +102,7 @@ export default function Footer() {
                   Gorakhnath Road, Gorakhpur — 273015
                 </span>
               </li>
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-center gap-2.5 min-w-0">
                 <Phone size={16} className="text-red-400 shrink-0" />
                 <a
                   href={`tel:${PHONE_RAW}`}
@@ -111,7 +111,7 @@ export default function Footer() {
                   {PHONE_DISPLAY}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-center gap-2.5 min-w-0">
                 <Mail size={16} className="text-red-400 shrink-0" />
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}
@@ -126,7 +126,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-stone-800 pt-7 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-center md:text-left space-y-1">
+          <div className="text-center md:text-left flex flex-col gap-1 min-w-0">
             <p className="text-xs sm:text-sm text-stone-500">
               &copy; {currentYear} LAA LJI Associates — Paper Cup Manufacturing,
               Gorakhpur. All rights reserved.
@@ -147,7 +147,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={() => scrollToSection('#home')}
-            className="bg-brand-red hover:bg-brand-red-dark text-white p-3 rounded-full transition-colors flex items-center justify-center shadow-md"
+            className="bg-brand-red hover:bg-brand-red-dark text-white p-3 rounded-full transition-colors flex items-center justify-center shadow-md shrink-0"
             aria-label="Scroll to top"
           >
             <ArrowUp size={18} />

@@ -16,6 +16,7 @@
 @layer base {
   html {
     scroll-behavior: auto;
+    overflow-x: clip;
   }
 
   body {
@@ -23,6 +24,7 @@
     color: var(--color-brand-ink);
     font-family: var(--font-inter);
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   h1,
@@ -37,9 +39,9 @@
 /* Custom Utilities */
 @layer utilities {
   .glass {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.35);
   }
 }

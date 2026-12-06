@@ -1,32 +1,43 @@
 import gsap from 'gsap';
-import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
 export function scrollToSection(href) {
   if (typeof window === 'undefined') return;
 
-  gsap.registerPlugin(ScrollSmoother, ScrollToPlugin);
-  const smoother = ScrollSmoother.get();
+  gsap.registerPlugin(ScrollToPlugin);
+
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
   if (!href || href === '#home' || href === '#top') {
-    if (smoother) {
-      smoother.scrollTo(0, true);
-    } else {
-      gsap.to(window, { duration: 0.85, scrollTo: 0, ease: 'power3.out' });
+    if (prefersReducedMotion) {
+      window.scrollTo(0, 0);
+      return;
     }
+
+    gsap.to(window, {
+      duration: 0.72,
+      scrollTo: { y: 0, autoKill: true },
+      ease: 'power3.out',
+      overwrite: 'auto',
+    });
     return;
   }
 
   const target = document.querySelector(href);
   if (!target) return;
 
-  if (smoother) {
-    smoother.scrollTo(target, true, 'top 76px');
-  } else {
-    gsap.to(window, {
-      duration: 0.85,
-      scrollTo: { y: target, offsetY: 76 },
-      ease: 'power3.out',
-    });
+  if (prefersReducedMotion) {
+    const top = target.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo(0, Math.max(0, top));
+    return;
   }
+
+  gsap.to(window, {
+    duration: 0.72,
+    scrollTo: { y: target, offsetY: 72, autoKill: true },
+    ease: 'power3.out',
+    overwrite: 'auto',
+  });
 }

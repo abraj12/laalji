@@ -3,10 +3,9 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 export default function SmoothScrollProvider({ navbar, children }) {
   const rootRef = useRef(null);
@@ -21,55 +20,49 @@ export default function SmoothScrollProvider({ navbar, children }) {
     }
 
     const ctx = gsap.context(() => {
-      ScrollSmoother.create({
-        wrapper: '#smooth-wrapper',
-        content: '#smooth-content',
-        smooth: 1.15,
-        effects: true,
-        smoothTouch: 0.1,
-      });
-
       const heroItems = gsap.utils.toArray('[data-hero-stagger]');
       if (heroItems.length > 0) {
         gsap.from(heroItems, {
-          y: 20,
+          y: 14,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.08,
-          ease: 'power3.out',
+          duration: 0.55,
+          stagger: 0.06,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
         });
       }
 
-      gsap.utils.toArray('[data-reveal]').forEach((el) => {
-        gsap.from(el, {
-          y: 22,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            once: true,
-          },
+      const revealEls = gsap.utils.toArray('[data-reveal]');
+      if (revealEls.length > 0) {
+        ScrollTrigger.batch(revealEls, {
+          start: 'top 90%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.from(batch, {
+              y: 16,
+              opacity: 0,
+              duration: 0.5,
+              stagger: 0.07,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            }),
         });
-      });
+      }
 
       gsap.utils.toArray('[data-stagger-group]').forEach((group) => {
         const items = group.querySelectorAll('[data-stagger-item]');
         if (items.length === 0) return;
 
         gsap.from(items, {
-          y: 20,
+          y: 14,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.07,
+          duration: 0.45,
+          stagger: 0.05,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: group,
-            start: 'top 86%',
+            start: 'top 90%',
             once: true,
           },
         });
@@ -82,13 +75,12 @@ export default function SmoothScrollProvider({ navbar, children }) {
   }, []);
 
   return (
-    <div ref={rootRef} className="min-h-screen font-inter bg-brand-bg">
+    <div
+      ref={rootRef}
+      className="min-h-screen flex flex-col font-inter bg-brand-bg overflow-x-clip"
+    >
       {navbar}
-      <div id="smooth-wrapper">
-        <div id="smooth-content" className="min-h-screen flex flex-col">
-          {children}
-        </div>
-      </div>
+      <div className="min-h-screen flex flex-col flex-1 min-w-0">{children}</div>
     </div>
   );
 }
