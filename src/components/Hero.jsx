@@ -10,7 +10,7 @@ export default function Hero() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) return undefined;
 
     video.muted = true;
     video.defaultMuted = true;
@@ -21,10 +21,38 @@ export default function Hero() {
 
     if (prefersReducedMotion) {
       video.pause();
-      return;
+      return undefined;
     }
 
-    video.play().catch(() => {});
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+
+    const applyVideoSource = (isMobile) => {
+      const nextSrc = isMobile ? '/hero-bg-mobile.mp4' : '/hero-bg.mp4';
+      const nextPoster = isMobile
+        ? '/hero-bg-mobile-poster.jpg'
+        : '/hero-bg-poster.jpg';
+
+      if (video.getAttribute('src') !== nextSrc) {
+        video.poster = nextPoster;
+        video.setAttribute('src', nextSrc);
+        video.muted = true;
+        video.defaultMuted = true;
+        video.load();
+      }
+
+      video.play().catch(() => {});
+    };
+
+    applyVideoSource(mobileQuery.matches);
+
+    const handleChange = (event) => {
+      applyVideoSource(event.matches);
+    };
+
+    mobileQuery.addEventListener('change', handleChange);
+    return () => {
+      mobileQuery.removeEventListener('change', handleChange);
+    };
   }, []);
 
   return (
@@ -32,12 +60,11 @@ export default function Hero() {
       id="home"
       className="relative min-h-[100svh] flex items-center pt-24 pb-20 sm:pt-28 sm:pb-24 overflow-hidden z-0"
     >
-      {/* Muted, optimized factory background video */}
-      <div className="absolute inset-0 z-[-2]">
+      {/* Muted, optimized factory background video (right-half crop on mobile) */}
+      <div className="absolute inset-0 z-[-2] bg-cover bg-center bg-[url('/hero-bg-mobile-poster.jpg')] md:bg-[url('/hero-bg-poster.jpg')]">
         <video
           ref={videoRef}
           className="w-full h-full object-cover"
-          poster="/hero-bg-poster.jpg"
           autoPlay
           loop
           muted
@@ -46,9 +73,7 @@ export default function Hero() {
           disablePictureInPicture
           aria-hidden="true"
           tabIndex={-1}
-        >
-          <source src="/hero-bg.mp4" type="video/mp4" />
-        </video>
+        />
       </div>
 
       {/* Scrim for legible foreground typography */}
