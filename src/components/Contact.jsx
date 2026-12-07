@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import {
+  ArrowRight,
   ArrowUpRight,
   Clock,
   Mail,
@@ -137,24 +139,33 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 mt-8 sm:mt-9">
-              <a
-                href={PHONE_HREF}
-                className="flex-1 min-w-0 flex items-center justify-center gap-2 bg-[var(--text-primary)] hover:bg-[var(--accent)] text-white py-3.5 px-6 rounded-xl font-bold text-base transition-colors"
+            <div className="flex flex-col gap-3 mt-8 sm:mt-9">
+              <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4">
+                <a
+                  href={PHONE_HREF}
+                  className="flex-1 min-w-0 flex items-center justify-center gap-2 bg-[var(--text-primary)] hover:bg-[var(--accent)] text-white py-3.5 px-6 rounded-xl font-bold text-base transition-colors"
+                >
+                  <Phone size={18} className="shrink-0" />
+                  <span>Call Now</span>
+                </a>
+                <a
+                  href={GENERAL_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-w-0 flex items-center justify-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white py-3.5 px-6 rounded-xl font-bold text-base transition-colors"
+                >
+                  <MessageSquare size={18} className="shrink-0" />
+                  <span>WhatsApp Quote</span>
+                  <ArrowUpRight size={16} className="shrink-0" />
+                </a>
+              </div>
+              <Link
+                href="/contact"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[var(--catalogue-bg)] hover:bg-[var(--accent-soft)] text-[var(--text-primary)] border border-[var(--border)] py-3 px-5 rounded-xl font-semibold text-sm transition-colors"
               >
-                <Phone size={18} className="shrink-0" />
-                <span>Call Now</span>
-              </a>
-              <a
-                href={GENERAL_WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 min-w-0 flex items-center justify-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white py-3.5 px-6 rounded-xl font-bold text-base transition-colors"
-              >
-                <MessageSquare size={18} className="shrink-0" />
-                <span>WhatsApp Quote</span>
-                <ArrowUpRight size={16} className="shrink-0" />
-              </a>
+                <span>Open Full Enquiry Form &amp; Directions</span>
+                <ArrowRight size={16} className="shrink-0" />
+              </Link>
             </div>
           </div>
 

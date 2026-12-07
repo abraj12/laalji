@@ -1,9 +1,9 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowRight, CheckCircle2, CupSoda } from 'lucide-react';
 import { BUSINESS_NAME } from '@/data/catalog';
-import { scrollToSection } from '@/lib/scroll';
 
 const POINTS = [
   'Automated Cup Forming',
@@ -132,20 +132,24 @@ export default function About() {
               ))}
             </div>
 
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('#contact');
-              }}
-              className="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold px-6 py-3.5 rounded-xl transition-colors group text-sm tracking-wide uppercase"
-            >
-              <span>Contact Factory Desk</span>
-              <ArrowRight
-                size={18}
-                className="transform group-hover:translate-x-1 transition-transform"
-              />
-            </a>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3.5 w-full sm:w-auto">
+              <Link
+                href="/about"
+                className="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold px-6 py-3.5 rounded-xl transition-colors group text-sm tracking-wide uppercase"
+              >
+                <span>Know More About Us</span>
+                <ArrowRight
+                  size={18}
+                  className="transform group-hover:translate-x-1 transition-transform"
+                />
+              </Link>
+              <Link
+                href="/contact"
+                className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-[var(--catalogue-bg)] hover:bg-[var(--accent-soft)] text-[var(--text-primary)] border border-[var(--border)] font-semibold px-6 py-3.5 rounded-xl transition-colors text-sm"
+              >
+                Contact Factory Desk
+              </Link>
+            </div>
           </div>
         </div>
       </div>

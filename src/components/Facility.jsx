@@ -1,22 +1,24 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 const FACILITY_IMAGES = [
   {
     src: '/paper_cup_machine_1_1773857554013.png',
-    alt: 'Automated paper cup forming machine feeding printed paper roll',
-    caption: 'Automated Paper Cup Forming Machine',
+    alt: 'Illustrative view of automated paper cup forming machine feeding paper roll',
+    caption: 'Illustrative Cup Forming Machine',
   },
   {
     src: '/paper_cup_machine_2_1773857569696.png',
-    alt: 'Conveyor and stacking line for formed paper cups',
-    caption: 'Cup Stacking & Conveyor Line',
+    alt: 'Illustrative conveyor and stacking line for formed paper cups',
+    caption: 'Illustrative Stacking & Conveyor Line',
   },
   {
     src: '/hero-bg-poster.jpg',
-    alt: 'Automated paper cup manufacturing production line floor',
-    caption: 'Factory Production Floor',
+    alt: 'Illustrative paper cup manufacturing production line floor',
+    caption: 'Illustrative Production Floor',
   },
   {
     src: '/media__1773856550197.png',
@@ -122,6 +124,19 @@ export default function Facility() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/facility"
+            className="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold px-6 py-3.5 rounded-xl transition-colors group text-sm tracking-wide uppercase"
+          >
+            <span>Explore Facility</span>
+            <ArrowRight
+              size={18}
+              className="transform group-hover:translate-x-1 transition-transform"
+            />
+          </Link>
         </div>
       </div>
     </section>
