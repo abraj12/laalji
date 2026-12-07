@@ -1,8 +1,7 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { ArrowUp, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
+import FooterQuickLinks from '@/components/FooterQuickLinks';
+import ScrollToTopButton from '@/components/ScrollToTopButton';
 import {
   BULK_QUOTE_WHATSAPP_URL,
   BUSINESS_ADDRESS,
@@ -12,7 +11,6 @@ import {
   PHONE_DISPLAY,
   PHONE_HREF,
 } from '@/data/catalog';
-import { scrollToSection } from '@/lib/scroll';
 
 const QUICK_LINKS = [
   { label: 'Home', href: '/' },
@@ -23,7 +21,6 @@ const QUICK_LINKS = [
 ];
 
 export default function Footer() {
-  const pathname = usePathname() || '/';
   const currentYear = new Date().getFullYear();
 
   return (
@@ -75,30 +72,7 @@ export default function Footer() {
           {/* Quick Navigation */}
           <div className="w-full sm:w-[calc(50%-1.25rem)] lg:w-1/4 min-w-0">
             <h4 className="text-white font-bold text-base mb-5">Quick Links</h4>
-            <ul className="flex flex-col gap-3 text-sm list-none p-0 m-0">
-              {QUICK_LINKS.map((item) => {
-                const isActive =
-                  item.href === '/'
-                    ? pathname === '/'
-                    : pathname.startsWith(item.href);
-
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={`transition-colors ${
-                        isActive
-                          ? 'text-emerald-300 font-semibold'
-                          : 'hover:text-emerald-300'
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <FooterQuickLinks links={QUICK_LINKS} />
           </div>
 
           {/* Factory Address */}
@@ -162,14 +136,7 @@ export default function Footer() {
             {BUSINESS_ADDRESS.addressLocality}. All rights reserved.
           </p>
 
-          <button
-            type="button"
-            onClick={() => scrollToSection('#top')}
-            className="bg-[#1f6b4f] hover:bg-[#18563f] text-white p-3 rounded-full transition-colors flex items-center justify-center shadow-md shrink-0"
-            aria-label="Scroll to top"
-          >
-            <ArrowUp size={18} />
-          </button>
+          <ScrollToTopButton />
         </div>
 
         {/* Centered Bottom Attribution */}

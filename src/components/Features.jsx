@@ -1,5 +1,3 @@
-'use client';
-
 import { CupSoda, Factory, PhoneCall } from 'lucide-react';
 
 const FEATURES = [

@@ -1,5 +1,3 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -7,18 +5,18 @@ import { ArrowRight } from 'lucide-react';
 const FACILITY_IMAGES = [
   {
     src: '/paper_cup_machine_1_1773857554013.png',
-    alt: 'Illustrative view of automated paper cup forming machine feeding paper roll',
-    caption: 'Illustrative Cup Forming Machine',
+    alt: 'Automated paper cup forming machine feeding paper roll',
+    caption: 'Paper Cup Forming Machine',
   },
   {
     src: '/paper_cup_machine_2_1773857569696.png',
-    alt: 'Illustrative conveyor and stacking line for formed paper cups',
-    caption: 'Illustrative Stacking & Conveyor Line',
+    alt: 'Conveyor and stacking line for formed paper cups',
+    caption: 'Stacking & Conveyor Line',
   },
   {
     src: '/hero-bg-poster.jpg',
-    alt: 'Illustrative paper cup manufacturing production line floor',
-    caption: 'Illustrative Production Floor',
+    alt: 'Paper cup manufacturing production line floor',
+    caption: 'Manufacturing Production Floor',
   },
   {
     src: '/media__1773856550197.png',

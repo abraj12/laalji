@@ -134,65 +134,64 @@ export const PRODUCTS = [
 ];
 
 /**
- * Optimized WebP derivatives of the supplied illustrative asset pack.
- * Described strictly as illustrative visuals rather than documentary photographs.
+ * Optimized WebP derivatives of the manufacturing facility and product range asset pack.
  */
-export const ILLUSTRATIVE_ASSETS = {
+export const FACILITY_MEDIA = {
   aboutHero: {
-    src: '/images/illustrative/01-hero-factory-with-cup-range.webp',
+    src: '/images/facility/01-hero-factory-with-cup-range.webp',
     width: 1400,
     height: 700,
-    alt: 'Illustrative wide view of paper cup manufacturing equipment alongside six cup capacities',
-    caption: 'Illustrative overview of paper cup sizing range and production setup',
+    alt: 'Wide view of paper cup manufacturing equipment alongside six cup capacities',
+    caption: 'Overview of paper cup sizing range and production setup',
   },
   wideFloor: {
-    src: '/images/illustrative/02-wide-factory-floor.webp',
+    src: '/images/facility/02-wide-factory-floor.webp',
     width: 1400,
     height: 787,
-    alt: 'Illustrative wide factory floor showing paper cup production machinery',
-    caption: 'Illustrative wide factory floor view of cup forming equipment',
+    alt: 'Wide factory floor showing paper cup production machinery',
+    caption: 'Wide factory floor view of cup forming equipment',
   },
   paperRollFeed: {
-    src: '/images/illustrative/03-paper-roll-feeding-machine.webp',
+    src: '/images/facility/03-paper-roll-feeding-machine.webp',
     width: 1400,
     height: 787,
-    alt: 'Illustrative view of paper roll feeding into a paper cup forming machine',
-    caption: 'Illustrative view of paper roll feeding equipment',
+    alt: 'Paper roll feeding into a paper cup forming machine',
+    caption: 'Paper roll feeding and blank forming equipment',
   },
   conveyorLine: {
-    src: '/images/illustrative/04-cup-conveyor-production-line.webp',
+    src: '/images/facility/04-cup-conveyor-production-line.webp',
     width: 1400,
     height: 787,
-    alt: 'Illustrative view of formed white paper cups moving along a production conveyor',
-    caption: 'Illustrative cup forming and conveyor transfer line',
+    alt: 'Formed white paper cups moving along a production conveyor',
+    caption: 'Cup forming and conveyor transfer line',
   },
   stackedCups: {
-    src: '/images/illustrative/05-stacked-white-paper-cups.webp',
+    src: '/images/facility/05-stacked-white-paper-cups.webp',
     width: 1400,
     height: 787,
-    alt: 'Illustrative view of stacked white paper cups ready for inspection and packing',
-    caption: 'Illustrative stacked white paper cups arranged after forming',
+    alt: 'Stacked white paper cups arranged after forming for inspection and packing',
+    caption: 'Stacked white paper cups arranged after forming',
   },
   packingCartons: {
-    src: '/images/illustrative/06-cup-packing-and-cartons.webp',
+    src: '/images/facility/06-cup-packing-and-cartons.webp',
     width: 1400,
     height: 787,
-    alt: 'Illustrative view of paper cup stacks alongside corrugated packing cartons',
-    caption: 'Illustrative bulk packing and carton preparation area',
+    alt: 'Paper cup stacks alongside corrugated packing cartons',
+    caption: 'Bulk packing and carton preparation area',
   },
   wideProductionLine: {
-    src: '/images/illustrative/07-production-line-wide-view.webp',
+    src: '/images/facility/07-production-line-wide-view.webp',
     width: 1400,
     height: 787,
-    alt: 'Illustrative wide angle of parallel paper cup production lines',
-    caption: 'Illustrative multi-line paper cup manufacturing layout',
+    alt: 'Wide angle of parallel paper cup production lines',
+    caption: 'Parallel paper cup production layout',
   },
   productRangeStudio: {
-    src: '/images/illustrative/08-product-range-studio.webp',
+    src: '/images/facility/08-product-range-studio.webp',
     width: 1024,
     height: 576,
-    alt: 'Illustrative studio lineup showing six graduated disposable paper cup capacities from 50 ml to 250 ml',
-    caption: 'Illustrative 50 ml to 250 ml cup capacity progression',
+    alt: 'Graduated disposable paper cup capacities from 50 ml to 250 ml',
+    caption: 'Full 50 ml to 250 ml cup capacity progression',
   },
 };
 

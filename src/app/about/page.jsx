@@ -18,7 +18,7 @@ import {
   BUSINESS_ADDRESS,
   BUSINESS_NAME,
   CANONICAL_HOME_URL,
-  ILLUSTRATIVE_ASSETS,
+  FACILITY_MEDIA,
   PRODUCTS,
   SITE_URL,
 } from '@/data/catalog';
@@ -42,10 +42,10 @@ export const metadata = {
       'Paper cup and disposable paper glass manufacturer in Rajendra Nagar, Gorakhpur, Uttar Pradesh, supplying 50 ml to 250 ml cup capacities for wholesale and commercial buyers.',
     images: [
       {
-        url: ILLUSTRATIVE_ASSETS.aboutHero.src,
-        width: ILLUSTRATIVE_ASSETS.aboutHero.width,
-        height: ILLUSTRATIVE_ASSETS.aboutHero.height,
-        alt: ILLUSTRATIVE_ASSETS.aboutHero.alt,
+        url: FACILITY_MEDIA.aboutHero.src,
+        width: FACILITY_MEDIA.aboutHero.width,
+        height: FACILITY_MEDIA.aboutHero.height,
+        alt: FACILITY_MEDIA.aboutHero.alt,
       },
     ],
   },
@@ -54,7 +54,7 @@ export const metadata = {
     title: 'About Laalji Associates | Paper Cup Manufacturer in Gorakhpur',
     description:
       'Discover Laalji Associates in Gorakhpur — manufacturing disposable paper cups from 50 ml to 250 ml for wholesale buyers.',
-    images: [ILLUSTRATIVE_ASSETS.aboutHero.src],
+    images: [FACILITY_MEDIA.aboutHero.src],
   },
 };
 
@@ -138,16 +138,16 @@ export default function AboutPage() {
               <div className="w-full lg:w-1/2 min-w-0">
                 <figure className="rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--catalogue-bg)] shadow-[var(--shadow-card)]">
                   <Image
-                    src={ILLUSTRATIVE_ASSETS.aboutHero.src}
-                    alt={ILLUSTRATIVE_ASSETS.aboutHero.alt}
-                    width={ILLUSTRATIVE_ASSETS.aboutHero.width}
-                    height={ILLUSTRATIVE_ASSETS.aboutHero.height}
+                    src={FACILITY_MEDIA.aboutHero.src}
+                    alt={FACILITY_MEDIA.aboutHero.alt}
+                    width={FACILITY_MEDIA.aboutHero.width}
+                    height={FACILITY_MEDIA.aboutHero.height}
                     priority
                     sizes="(max-width: 1024px) 94vw, 48vw"
                     className="w-full h-auto object-cover"
                   />
                   <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] bg-[var(--surface)] border-t border-[var(--border)]">
-                    {ILLUSTRATIVE_ASSETS.aboutHero.caption}
+                    {FACILITY_MEDIA.aboutHero.caption}
                   </figcaption>
                 </figure>
               </div>
@@ -328,32 +328,32 @@ export default function AboutPage() {
               })}
             </div>
 
-            {/* Supporting Illustrative Manufacturing Visuals */}
+            {/* Supporting Manufacturing & Cup Visuals */}
             <div className="flex flex-col md:flex-row gap-6">
               <figure className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
-                  src={ILLUSTRATIVE_ASSETS.paperRollFeed.src}
-                  alt={ILLUSTRATIVE_ASSETS.paperRollFeed.alt}
-                  width={ILLUSTRATIVE_ASSETS.paperRollFeed.width}
-                  height={ILLUSTRATIVE_ASSETS.paperRollFeed.height}
+                  src={FACILITY_MEDIA.paperRollFeed.src}
+                  alt={FACILITY_MEDIA.paperRollFeed.alt}
+                  width={FACILITY_MEDIA.paperRollFeed.width}
+                  height={FACILITY_MEDIA.paperRollFeed.height}
                   sizes="(max-width: 768px) 94vw, 48vw"
                   className="w-full h-auto object-cover"
                 />
                 <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] border-t border-[var(--border)]">
-                  {ILLUSTRATIVE_ASSETS.paperRollFeed.caption}
+                  {FACILITY_MEDIA.paperRollFeed.caption}
                 </figcaption>
               </figure>
               <figure className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
-                  src={ILLUSTRATIVE_ASSETS.stackedCups.src}
-                  alt={ILLUSTRATIVE_ASSETS.stackedCups.alt}
-                  width={ILLUSTRATIVE_ASSETS.stackedCups.width}
-                  height={ILLUSTRATIVE_ASSETS.stackedCups.height}
+                  src={FACILITY_MEDIA.stackedCups.src}
+                  alt={FACILITY_MEDIA.stackedCups.alt}
+                  width={FACILITY_MEDIA.stackedCups.width}
+                  height={FACILITY_MEDIA.stackedCups.height}
                   sizes="(max-width: 768px) 94vw, 48vw"
                   className="w-full h-auto object-cover"
                 />
                 <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] border-t border-[var(--border)]">
-                  {ILLUSTRATIVE_ASSETS.stackedCups.caption}
+                  {FACILITY_MEDIA.stackedCups.caption}
                 </figcaption>
               </figure>
             </div>

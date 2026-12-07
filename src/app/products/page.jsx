@@ -17,7 +17,7 @@ import {
   CANONICAL_HOME_URL,
   EMAIL_ADDRESS,
   EMAIL_HREF,
-  ILLUSTRATIVE_ASSETS,
+  FACILITY_MEDIA,
   PHONE_DISPLAY,
   PHONE_HREF,
   PRODUCTS,
@@ -44,10 +44,10 @@ export const metadata = {
       'Complete wholesale catalogue of 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml disposable paper cups from Laalji Associates, Gorakhpur.',
     images: [
       {
-        url: ILLUSTRATIVE_ASSETS.productRangeStudio.src,
-        width: ILLUSTRATIVE_ASSETS.productRangeStudio.width,
-        height: ILLUSTRATIVE_ASSETS.productRangeStudio.height,
-        alt: ILLUSTRATIVE_ASSETS.productRangeStudio.alt,
+        url: FACILITY_MEDIA.productRangeStudio.src,
+        width: FACILITY_MEDIA.productRangeStudio.width,
+        height: FACILITY_MEDIA.productRangeStudio.height,
+        alt: FACILITY_MEDIA.productRangeStudio.alt,
       },
     ],
   },
@@ -56,7 +56,7 @@ export const metadata = {
     title: 'Disposable Paper Cups 50ml–250ml | Laalji Associates',
     description:
       'Explore all six disposable paper cup capacities (50 ml to 250 ml) for tea, coffee, beverages, and catering.',
-    images: [ILLUSTRATIVE_ASSETS.productRangeStudio.src],
+    images: [FACILITY_MEDIA.productRangeStudio.src],
   },
 };
 
@@ -159,16 +159,16 @@ export default function ProductsPage() {
               <div className="w-full lg:w-1/2 min-w-0">
                 <figure className="rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--catalogue-bg)] shadow-[var(--shadow-card)]">
                   <Image
-                    src={ILLUSTRATIVE_ASSETS.productRangeStudio.src}
-                    alt={ILLUSTRATIVE_ASSETS.productRangeStudio.alt}
-                    width={ILLUSTRATIVE_ASSETS.productRangeStudio.width}
-                    height={ILLUSTRATIVE_ASSETS.productRangeStudio.height}
+                    src={FACILITY_MEDIA.productRangeStudio.src}
+                    alt={FACILITY_MEDIA.productRangeStudio.alt}
+                    width={FACILITY_MEDIA.productRangeStudio.width}
+                    height={FACILITY_MEDIA.productRangeStudio.height}
                     priority
                     sizes="(max-width: 1024px) 94vw, 48vw"
                     className="w-full h-auto object-cover"
                   />
                   <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] bg-[var(--surface)] border-t border-[var(--border)]">
-                    {ILLUSTRATIVE_ASSETS.productRangeStudio.caption}
+                    {FACILITY_MEDIA.productRangeStudio.caption}
                   </figcaption>
                 </figure>
               </div>

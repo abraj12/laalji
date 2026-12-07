@@ -7,7 +7,7 @@ import StructuredData from '@/components/StructuredData';
 import {
   BUSINESS_NAME,
   CANONICAL_HOME_URL,
-  ILLUSTRATIVE_ASSETS,
+  FACILITY_MEDIA,
   SITE_URL,
 } from '@/data/catalog';
 
@@ -30,10 +30,10 @@ export const metadata = {
       'Overview of paper cup manufacturing stages, roll feeding, cup forming, batch stacking, and bulk packing at Laalji Associates in Gorakhpur.',
     images: [
       {
-        url: ILLUSTRATIVE_ASSETS.wideFloor.src,
-        width: ILLUSTRATIVE_ASSETS.wideFloor.width,
-        height: ILLUSTRATIVE_ASSETS.wideFloor.height,
-        alt: ILLUSTRATIVE_ASSETS.wideFloor.alt,
+        url: FACILITY_MEDIA.wideFloor.src,
+        width: FACILITY_MEDIA.wideFloor.width,
+        height: FACILITY_MEDIA.wideFloor.height,
+        alt: FACILITY_MEDIA.wideFloor.alt,
       },
     ],
   },
@@ -42,7 +42,7 @@ export const metadata = {
     title: 'Paper Cup Manufacturing Facility | Laalji Associates',
     description:
       'Explore paper cup production stages and wholesale supply operations at Laalji Associates, Gorakhpur.',
-    images: [ILLUSTRATIVE_ASSETS.wideFloor.src],
+    images: [FACILITY_MEDIA.wideFloor.src],
   },
 };
 
@@ -68,25 +68,15 @@ const PROCESS_STAGES = [
 ];
 
 const GALLERY_ITEMS = [
-  {
-    ...ILLUSTRATIVE_ASSETS.wideProductionLine,
-    badge: 'Illustrative',
-  },
-  {
-    ...ILLUSTRATIVE_ASSETS.paperRollFeed,
-    badge: 'Illustrative',
-  },
-  {
-    ...ILLUSTRATIVE_ASSETS.conveyorLine,
-    badge: 'Illustrative',
-  },
+  FACILITY_MEDIA.wideProductionLine,
+  FACILITY_MEDIA.paperRollFeed,
+  FACILITY_MEDIA.conveyorLine,
   {
     src: '/media__1773856550197.png',
     width: 638,
     height: 532,
     alt: 'Laalji Associates factory banner displayed in Dwarikapuri Colony, Rajendra Nagar, Gorakhpur',
     caption: 'Laalji Associates facility signboard — Rajendra Nagar, Gorakhpur',
-    badge: 'Facility Photo',
   },
 ];
 
@@ -137,16 +127,16 @@ export default function FacilityPage() {
               <div className="w-full lg:w-1/2 min-w-0">
                 <figure className="rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--catalogue-bg)] shadow-[var(--shadow-card)]">
                   <Image
-                    src={ILLUSTRATIVE_ASSETS.wideFloor.src}
-                    alt={ILLUSTRATIVE_ASSETS.wideFloor.alt}
-                    width={ILLUSTRATIVE_ASSETS.wideFloor.width}
-                    height={ILLUSTRATIVE_ASSETS.wideFloor.height}
+                    src={FACILITY_MEDIA.wideFloor.src}
+                    alt={FACILITY_MEDIA.wideFloor.alt}
+                    width={FACILITY_MEDIA.wideFloor.width}
+                    height={FACILITY_MEDIA.wideFloor.height}
                     priority
                     sizes="(max-width: 1024px) 94vw, 48vw"
                     className="w-full h-auto object-cover"
                   />
                   <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] bg-[var(--surface)] border-t border-[var(--border)]">
-                    {ILLUSTRATIVE_ASSETS.wideFloor.caption}
+                    {FACILITY_MEDIA.wideFloor.caption}
                   </figcaption>
                 </figure>
               </div>
@@ -205,7 +195,7 @@ export default function FacilityPage() {
                 Production Line &amp; Facility Visuals
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Illustrative paper cup equipment visuals shown alongside our
+                Paper cup forming machinery, conveyor handling, and our
                 Gorakhpur facility signage.
               </p>
             </div>
@@ -225,11 +215,8 @@ export default function FacilityPage() {
                       className="object-cover"
                     />
                   </div>
-                  <figcaption className="px-4 py-3 text-xs text-[var(--text-secondary)] bg-[var(--surface)] border-t border-[var(--border)] flex items-center justify-between gap-2">
-                    <span>{item.caption}</span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] font-semibold shrink-0">
-                      {item.badge}
-                    </span>
+                  <figcaption className="px-4 py-3 text-xs text-[var(--text-secondary)] bg-[var(--surface)] border-t border-[var(--border)]">
+                    {item.caption}
                   </figcaption>
                 </figure>
               ))}
@@ -253,28 +240,28 @@ export default function FacilityPage() {
             <div className="flex flex-col md:flex-row gap-6">
               <figure className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
-                  src={ILLUSTRATIVE_ASSETS.stackedCups.src}
-                  alt={ILLUSTRATIVE_ASSETS.stackedCups.alt}
-                  width={ILLUSTRATIVE_ASSETS.stackedCups.width}
-                  height={ILLUSTRATIVE_ASSETS.stackedCups.height}
+                  src={FACILITY_MEDIA.stackedCups.src}
+                  alt={FACILITY_MEDIA.stackedCups.alt}
+                  width={FACILITY_MEDIA.stackedCups.width}
+                  height={FACILITY_MEDIA.stackedCups.height}
                   sizes="(max-width: 768px) 94vw, 48vw"
                   className="w-full h-auto object-cover"
                 />
                 <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] border-t border-[var(--border)]">
-                  {ILLUSTRATIVE_ASSETS.stackedCups.caption}
+                  {FACILITY_MEDIA.stackedCups.caption}
                 </figcaption>
               </figure>
               <figure className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
-                  src={ILLUSTRATIVE_ASSETS.packingCartons.src}
-                  alt={ILLUSTRATIVE_ASSETS.packingCartons.alt}
-                  width={ILLUSTRATIVE_ASSETS.packingCartons.width}
-                  height={ILLUSTRATIVE_ASSETS.packingCartons.height}
+                  src={FACILITY_MEDIA.packingCartons.src}
+                  alt={FACILITY_MEDIA.packingCartons.alt}
+                  width={FACILITY_MEDIA.packingCartons.width}
+                  height={FACILITY_MEDIA.packingCartons.height}
                   sizes="(max-width: 768px) 94vw, 48vw"
                   className="w-full h-auto object-cover"
                 />
                 <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] border-t border-[var(--border)]">
-                  {ILLUSTRATIVE_ASSETS.packingCartons.caption}
+                  {FACILITY_MEDIA.packingCartons.caption}
                 </figcaption>
               </figure>
             </div>

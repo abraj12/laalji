@@ -13,6 +13,7 @@ import InnerPageLayout from '@/components/InnerPageLayout';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import StructuredData from '@/components/StructuredData';
 import EnquiryForm from '@/components/EnquiryForm';
+import LazyMapEmbed from '@/components/LazyMapEmbed';
 import {
   BUSINESS_ADDRESS,
   BUSINESS_NAME,
@@ -233,14 +234,7 @@ export default function ContactPage() {
 
             {/* Map Embed */}
             <div className="rounded-[var(--radius-card)] overflow-hidden shadow-[var(--shadow-card)] border border-[var(--border)] bg-[var(--surface)] min-h-[340px] sm:min-h-[400px] flex mb-8">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14251.64547285196!2d83.3768222!3d26.7578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399144365f12e8c5%3A0xe5a3634ed1a83db6!2sRajendra%20Nagar%2C%20Gorakhpur%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1710787000000!5m2!1sen!2sin"
-                className="w-full flex-1 min-h-[340px] sm:min-h-[400px] border-0"
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Laalji Associates Location - Rajendra Nagar, Gorakhpur"
-              />
+              <LazyMapEmbed minHeightClass="min-h-[340px] sm:min-h-[400px]" />
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
