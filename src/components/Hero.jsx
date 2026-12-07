@@ -128,29 +128,29 @@ export default function Hero() {
           {/* Verified Summary Metrics */}
           <dl
             data-hero-stagger
-            className="mt-12 sm:mt-14 w-full flex flex-wrap gap-x-8 gap-y-5 border-t border-white/15 pt-8 max-w-xl"
+            className="mt-12 sm:mt-14 w-full flex flex-wrap gap-x-8 sm:gap-x-12 gap-y-5 border-t border-white/15 pt-8 max-w-2xl"
           >
-            <div className="flex-1 min-w-[96px]">
-              <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold">
+            <div className="min-w-fit">
+              <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold whitespace-nowrap">
                 Capacities
               </dt>
-              <dd className="font-mono text-emerald-300 font-bold text-2xl sm:text-3xl mt-1">
+              <dd className="font-mono text-emerald-300 font-bold text-xl sm:text-2xl md:text-3xl mt-1 whitespace-nowrap">
                 6 Sizes
               </dd>
             </div>
-            <div className="flex-1 min-w-[96px]">
-              <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold">
+            <div className="min-w-fit">
+              <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold whitespace-nowrap">
                 Cup Range
               </dt>
-              <dd className="font-mono text-white font-bold text-2xl sm:text-3xl mt-1">
+              <dd className="font-mono text-white font-bold text-xl sm:text-2xl md:text-3xl mt-1 whitespace-nowrap">
                 50–250 ml
               </dd>
             </div>
-            <div className="flex-1 min-w-[96px]">
-              <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold">
+            <div className="min-w-fit">
+              <dt className="text-stone-400 text-[11px] uppercase tracking-[0.16em] font-semibold whitespace-nowrap">
                 Mon – Sat
               </dt>
-              <dd className="font-mono text-stone-100 font-bold text-2xl sm:text-3xl mt-1">
+              <dd className="font-mono text-stone-100 font-bold text-xl sm:text-2xl md:text-3xl mt-1 whitespace-nowrap">
                 8 AM – 7 PM
               </dd>
             </div>
