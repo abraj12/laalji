@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { ArrowRight, CupSoda, Factory, Phone } from 'lucide-react';
+import { ArrowRight, CupSoda, Phone } from 'lucide-react';
 import { PHONE_DISPLAY, PHONE_HREF } from '@/data/catalog';
 import { scrollToSection } from '@/lib/scroll';
 
@@ -57,16 +57,6 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <div className="flex flex-col items-start max-w-3xl min-w-0">
-          <div
-            data-hero-stagger
-            className="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-white/10 text-emerald-100 text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase border border-white/15 mb-6 sm:mb-7 max-w-full"
-          >
-            <Factory size={14} className="text-emerald-300 shrink-0" />
-            <span className="leading-snug">
-              Paper Cup Manufacturer — Gorakhpur, UP
-            </span>
-          </div>
-
           <div data-hero-stagger className="w-full min-w-0">
             <h1 className="text-[2.35rem] sm:text-6xl md:text-7xl lg:text-[5rem] font-extrabold text-white leading-[0.98] tracking-tight mb-4 break-words">
               LAALJI
