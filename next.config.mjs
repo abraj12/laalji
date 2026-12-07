@@ -33,7 +33,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/:asset(hero-bg.*|icon-.*\\.png)',
+        source: '/:asset(hero-bg.*)',
         headers: [
           {
             key: 'Cache-Control',
