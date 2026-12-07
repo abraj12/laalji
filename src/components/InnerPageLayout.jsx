@@ -5,7 +5,10 @@ import SmoothScrollProvider from '@/components/SmoothScrollProvider';
 export default function InnerPageLayout({ children }) {
   return (
     <SmoothScrollProvider navbar={<Navbar />}>
-      <main className="flex-grow pt-[68px] sm:pt-[72px] bg-[var(--catalogue-bg)]">
+      <main
+        id="main-content"
+        className="flex-grow pt-[68px] sm:pt-[72px] bg-[var(--catalogue-bg)]"
+      >
         {children}
       </main>
       <Footer />

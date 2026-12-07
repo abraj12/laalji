@@ -88,7 +88,10 @@ export default function Products() {
                       </span>
                     </div>
 
-                    <div className="w-full aspect-[4/3] overflow-hidden rounded-xl mb-5 bg-[var(--catalogue-bg)] border border-[var(--border)] flex items-center justify-center p-4">
+                    <Link
+                      href={`/products/${product.slug}`}
+                      className="block w-full aspect-[4/3] overflow-hidden rounded-xl mb-5 bg-[var(--catalogue-bg)] border border-[var(--border)] flex items-center justify-center p-4"
+                    >
                       <div className="relative w-full h-full">
                         <Image
                           src={product.img}
@@ -98,10 +101,15 @@ export default function Products() {
                           className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                       </div>
-                    </div>
+                    </Link>
 
                     <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] leading-snug mb-2">
-                      {product.name}
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="hover:text-[var(--accent)] transition-colors"
+                      >
+                        {product.name}
+                      </Link>
                     </h3>
                     <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-6 line-clamp-3">
                       {product.desc}
@@ -121,7 +129,7 @@ export default function Products() {
                       <ArrowUpRight size={15} className="shrink-0" />
                     </a>
                     <Link
-                      href={`/products#${product.id}`}
+                      href={`/products/${product.slug}`}
                       className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors"
                     >
                       <span>View {product.size} Details</span>

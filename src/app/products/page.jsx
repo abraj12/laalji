@@ -11,13 +11,16 @@ import {
 import InnerPageLayout from '@/components/InnerPageLayout';
 import PageHero from '@/components/PageHero';
 import StructuredData from '@/components/StructuredData';
+import FaqSection from '@/components/FaqSection';
 import {
+  B2B_FAQS,
   BULK_QUOTE_WHATSAPP_URL,
   BUSINESS_NAME,
   CANONICAL_HOME_URL,
   EMAIL_ADDRESS,
   EMAIL_HREF,
   FACILITY_MEDIA,
+  OG_IMAGES,
   PHONE_DISPLAY,
   PHONE_HREF,
   PRODUCTS,
@@ -30,7 +33,7 @@ export const metadata = {
     absolute: 'Disposable Paper Cups 50ml–250ml | Laalji Associates',
   },
   description:
-    "Explore Laalji Associates' paper cup range in 50 ml, 80 ml, 100 ml, 150 ml, 210 ml and 250 ml sizes for tea, coffee, beverages and wholesale requirements.",
+    'Wholesale disposable paper cups in 50 ml, 80 ml, 100 ml, 150 ml, 210 ml & 250 ml sizes from Laalji Associates, Gorakhpur for tea, coffee & events.',
   alternates: {
     canonical: `${SITE_URL}/products`,
   },
@@ -42,21 +45,14 @@ export const metadata = {
     title: 'Disposable Paper Cups 50ml–250ml | Laalji Associates',
     description:
       'Complete wholesale catalogue of 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml disposable paper cups from Laalji Associates, Gorakhpur.',
-    images: [
-      {
-        url: FACILITY_MEDIA.productRangeStudio.src,
-        width: FACILITY_MEDIA.productRangeStudio.width,
-        height: FACILITY_MEDIA.productRangeStudio.height,
-        alt: FACILITY_MEDIA.productRangeStudio.alt,
-      },
-    ],
+    images: [OG_IMAGES.products],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Disposable Paper Cups 50ml–250ml | Laalji Associates',
     description:
       'Explore all six disposable paper cup capacities (50 ml to 250 ml) for tea, coffee, beverages, and catering.',
-    images: [FACILITY_MEDIA.productRangeStudio.src],
+    images: [OG_IMAGES.products.url],
   },
 };
 
@@ -109,7 +105,8 @@ export default function ProductsPage() {
         pageDescription="Complete paper cup range in 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml sizes manufactured by Laalji Associates in Gorakhpur."
         breadcrumbs={breadcrumbs}
         includeItemList
-        itemBasePath="/products"
+        itemUrlMode="productPage"
+        includeFaq
       />
       <InnerPageLayout>
         <PageHero
@@ -171,7 +168,10 @@ export default function ProductsPage() {
                         </span>
                       </div>
 
-                      <div className="w-full aspect-[4/3] overflow-hidden rounded-xl mb-5 bg-[var(--catalogue-bg)] border border-[var(--border)] flex items-center justify-center p-4">
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="block w-full aspect-[4/3] overflow-hidden rounded-xl mb-5 bg-[var(--catalogue-bg)] border border-[var(--border)] flex items-center justify-center p-4"
+                      >
                         <div className="relative w-full h-full">
                           <Image
                             src={product.img}
@@ -181,10 +181,15 @@ export default function ProductsPage() {
                             className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                           />
                         </div>
-                      </div>
+                      </Link>
 
                       <h3 className="text-xl font-bold text-[var(--text-primary)] leading-snug mb-2.5">
-                        {product.name}
+                        <Link
+                          href={`/products/${product.slug}`}
+                          className="hover:text-[var(--accent)] transition-colors"
+                        >
+                          {product.name}
+                        </Link>
                       </h3>
                       <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
                         {product.detailedDesc}
@@ -204,23 +209,31 @@ export default function ProductsPage() {
                     </div>
 
                     <div className="pt-4 border-t border-[var(--border)] flex flex-col gap-2">
-                      <Link
-                        href={`/contact?size=${encodeURIComponent(product.size)}`}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors"
-                      >
-                        <span>Enquire About This Size</span>
-                        <ArrowRight size={15} />
-                      </Link>
                       <a
                         href={buildWhatsAppUrl(product.whatsappMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors"
                       >
-                        <MessageSquare size={14} />
+                        <MessageSquare size={16} aria-hidden="true" />
                         <span>WhatsApp Quote ({product.size})</span>
-                        <ArrowUpRight size={13} />
+                        <ArrowUpRight size={15} aria-hidden="true" />
                       </a>
+                      <div className="flex items-center justify-between gap-2">
+                        <Link
+                          href={`/products/${product.slug}`}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors"
+                        >
+                          <span>Full Specs</span>
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </Link>
+                        <Link
+                          href={`/contact?size=${encodeURIComponent(product.size)}`}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--catalogue-bg)] transition-colors"
+                        >
+                          <span>Enquiry Form</span>
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 </li>
@@ -269,8 +282,11 @@ export default function ProductsPage() {
           </div>
         </section>
 
+        {/* Wholesale FAQs */}
+        <FaqSection faqs={B2B_FAQS} bgClass="bg-[var(--catalogue-bg)]" />
+
         {/* Wholesale Enquiry CTA & Related Links */}
-        <section className="py-14 sm:py-18 bg-[var(--catalogue-bg)]">
+        <section className="py-14 sm:py-18 bg-[var(--surface)] border-t border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-[var(--surface)] rounded-[var(--radius-card)] p-6 sm:p-8 border border-[var(--border)] shadow-[var(--shadow-card)] flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
               <div className="max-w-2xl">

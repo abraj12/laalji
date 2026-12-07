@@ -1,33 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { FACILITY_MEDIA } from '@/data/catalog';
 
 const FACILITY_IMAGES = [
-  {
-    src: '/paper_cup_machine_1_1773857554013.png',
-    alt: 'Automated paper cup forming machine feeding paper roll',
-    caption: 'Paper Cup Forming Machine',
-  },
-  {
-    src: '/paper_cup_machine_2_1773857569696.png',
-    alt: 'Conveyor and stacking line for formed paper cups',
-    caption: 'Stacking & Conveyor Line',
-  },
+  FACILITY_MEDIA.cupFormingMachine,
+  FACILITY_MEDIA.cupConveyorLine,
   {
     src: '/hero-bg-poster.jpg',
     alt: 'Paper cup manufacturing production line floor',
-    caption: 'Manufacturing Production Floor',
   },
-  {
-    src: '/media__1773856550197.png',
-    alt: 'Laalji Associates factory signboard in Rajendra Nagar, Gorakhpur',
-    caption: 'Gorakhpur Facility Signboard',
-  },
-  {
-    src: '/stack_of_red_tea_cups_1773856775041.png',
-    alt: 'Stacked finished red tea paper cups',
-    caption: 'Finished Paper Cup Batches',
-  },
+  FACILITY_MEDIA.facilitySignboard,
+  FACILITY_MEDIA.stackedTeaCups,
 ];
 
 const STATS = [

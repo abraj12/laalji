@@ -42,99 +42,199 @@ export function buildWhatsAppUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+export const OG_IMAGES = {
+  home: {
+    url: '/images/og/home-og.jpg',
+    width: 1200,
+    height: 630,
+    type: 'image/jpeg',
+    alt: 'Laalji Associates paper cup manufacturing unit in Gorakhpur',
+  },
+  about: {
+    url: '/images/og/about-og.jpg',
+    width: 1200,
+    height: 630,
+    type: 'image/jpeg',
+    alt: 'Paper cup manufacturing range and machinery at Laalji Associates, Gorakhpur',
+  },
+  products: {
+    url: '/images/og/products-og.jpg',
+    width: 1200,
+    height: 630,
+    type: 'image/jpeg',
+    alt: 'Graduated 50 ml to 250 ml disposable paper cup range from Laalji Associates',
+  },
+  facility: {
+    url: '/images/og/facility-og.jpg',
+    width: 1200,
+    height: 630,
+    type: 'image/jpeg',
+    alt: 'Wide production floor inside Laalji Associates paper cup manufacturing facility',
+  },
+};
+
 /**
  * Single source of truth for the six disposable paper cup capacities.
- * Real existing product image assets are preserved without substitution.
  */
 export const PRODUCTS = [
   {
     id: 'cup-50ml',
+    slug: '50ml-espresso-paper-cup',
     size: '50 ml',
     name: '50 ml Espresso & Tasting Paper Cup',
-    desc: '50 ml plain white paper cup for espresso, tasting portions, and other small servings.',
+    desc: '50 ml plain white paper cup for espresso, tasting portions, and compact sample servings.',
     detailedDesc:
-      'A compact 50 ml plain white paper cup designed for small tasting samples, espresso servings, and compact portion requirements.',
-    useCases: ['Espresso & sample shots', 'Tasting counters & events'],
+      'A compact 50 ml plain white paper cup designed for small tasting samples, espresso shots, temple prasad portions, and compact beverage counters.',
+    useCases: [
+      'Espresso & coffee sampler shots',
+      'Tasting counters & product demos',
+      'Compact hospitality & small servings',
+    ],
     spec: 'Plain White',
-    img: '/small_white_50ml_cup_1773857513050.png',
-    alt: '50 ml plain white disposable paper cup from Laalji Associates',
+    finish: 'Smooth plain white exterior suitable for compact servings',
+    packagingNote:
+      'Packed in clean nested sleeves inside bulk cartons; case count confirmed per order.',
+    seoTitle: '50 ml Espresso Paper Cup, Gorakhpur',
+    seoDescription:
+      'Wholesale 50 ml plain white disposable paper cups in Gorakhpur for espresso shots, tasting samples & compact servings. Enquire with Laalji Associates.',
+    img: '/images/products/50ml-espresso-paper-cup.webp',
+    alt: '50 ml plain white disposable espresso paper cup by Laalji Associates',
     whatsappMessage:
       'Hello Laalji Associates, I would like to enquire about bulk wholesale quotations for 50 ml Espresso & Tasting Paper Cups.',
   },
   {
     id: 'cup-80ml',
+    slug: '80ml-tea-chai-paper-cup',
     size: '80 ml',
     name: '80 ml Tea / Chai Paper Cup',
-    desc: '80 ml printed red paper cup suitable for tea, chai, and other small beverage servings.',
+    desc: '80 ml red printed paper cup suited for everyday tea, masala chai, and hot beverage service.',
     detailedDesc:
-      'A compact 80 ml red printed paper cup suited to everyday tea and chai service across tea stalls, offices, kiosks, and canteens.',
-    useCases: ['Tea stalls & chai counters', 'Offices & daily catering'],
+      'A classic 80 ml red printed paper cup built for high-turnover tea stalls, railway station kiosks, offices, canteens, and regular daily chai counters.',
+    useCases: [
+      'Street tea stalls & high-volume chai counters',
+      'Office pantries & staff canteens',
+      'Kiosks, travel counters & shops',
+    ],
     spec: 'Chai & Tea',
-    img: '/red_nascafe_80ml_cup_1773857446851.png',
-    alt: '80 ml printed red tea and chai paper cup from Laalji Associates',
+    finish: 'Classic red printed motif for hot tea and chai stalls',
+    packagingNote:
+      'Supplied in bulk sleeves and master cartons tailored for tea wholesalers and retailers.',
+    seoTitle: '80 ml Tea & Chai Paper Cup, Gorakhpur',
+    seoDescription:
+      'Bulk 80 ml red printed disposable tea and chai paper cups from Laalji Associates, Gorakhpur for tea stalls, offices & wholesale traders.',
+    img: '/images/products/80ml-tea-chai-paper-cup.webp',
+    alt: '80 ml red printed disposable tea and chai paper cup by Laalji Associates',
     whatsappMessage:
       'Hello Laalji Associates, I would like to enquire about bulk wholesale quotations for 80 ml Tea / Chai Paper Cups.',
   },
   {
     id: 'cup-100ml',
+    slug: '100ml-coffee-paper-glass',
     size: '100 ml',
     name: '100 ml Coffee Paper Glass',
-    desc: '100 ml patterned paper glass for coffee and other measured beverage servings.',
+    desc: '100 ml patterned brown paper glass for brewed coffee, tea, and measured beverage service.',
     detailedDesc:
-      'A 100 ml patterned paper glass suited to brewed coffee, tea, and measured beverage portions in cafés, workplaces, and events.',
-    useCases: ['Coffee & café counters', 'Office hospitality'],
+      'A 100 ml brown leaf-patterned paper glass tailored for brewed coffee, vending machines, corporate meetings, café takeaways, and balanced hot beverage pours.',
+    useCases: [
+      'Brewed coffee & vending machine counters',
+      'Corporate hospitality & conference tables',
+      'Cafés & quick-service beverage bars',
+    ],
     spec: 'Coffee Print',
-    img: '/brown_coffee_100ml_glass_1773857464016.png',
-    alt: '100 ml brown botanical-printed coffee paper glass from Laalji Associates',
+    finish: 'Warm brown coffee and botanical motif finish',
+    packagingNote:
+      'Bulk carton packing organized for coffee vendors, corporate buyers, and regional stockists.',
+    seoTitle: '100 ml Coffee Paper Glass, Gorakhpur',
+    seoDescription:
+      'Wholesale 100 ml printed disposable coffee paper glasses in Gorakhpur for cafés, vending machines, offices & events. Direct quote from Laalji Associates.',
+    img: '/images/products/100ml-coffee-paper-glass.webp',
+    alt: '100 ml brown botanical printed coffee paper glass by Laalji Associates',
     whatsappMessage:
       'Hello Laalji Associates, I would like to enquire about bulk wholesale quotations for 100 ml Coffee Paper Glasses.',
   },
   {
     id: 'cup-150ml',
+    slug: '150ml-beverage-paper-cup',
     size: '150 ml',
     name: '150 ml Beverage Paper Cup',
-    desc: '150 ml yellow printed paper cup for everyday beverage and event service.',
+    desc: '150 ml yellow printed paper cup for everyday water, tea, and general beverage service.',
     detailedDesc:
-      'A medium-capacity 150 ml yellow printed paper cup suitable for general beverage service, gatherings, and event counters.',
-    useCases: ['Beverage & water service', 'Functions & events'],
+      'A versatile mid-size 150 ml yellow printed paper cup widely used across retail counters, water dispensers, functions, and everyday hospitality service.',
+    useCases: [
+      'Daily water & beverage dispensers',
+      'Family gatherings & social functions',
+      'General retail & distributor stock',
+    ],
     spec: 'Yellow Print',
-    img: '/yellow_sweetday_150ml_cup_1773857479143.png',
-    alt: '150 ml yellow Sweet Day printed beverage paper cup from Laalji Associates',
+    finish: 'Bright yellow graphic exterior finish',
+    packagingNote:
+      'Available in regular wholesale lots for local Gorakhpur and Uttar Pradesh distributors.',
+    seoTitle: '150 ml Beverage Paper Cup, Gorakhpur',
+    seoDescription:
+      'Order 150 ml yellow printed disposable paper cups in bulk from Laalji Associates, Gorakhpur for water dispensers, functions & retail supply.',
+    img: '/images/products/150ml-beverage-paper-cup.webp',
+    alt: '150 ml yellow printed disposable beverage paper cup by Laalji Associates',
     whatsappMessage:
       'Hello Laalji Associates, I would like to enquire about bulk wholesale quotations for 150 ml Beverage Paper Cups.',
   },
   {
     id: 'cup-210ml',
+    slug: '210ml-catering-paper-cup',
     size: '210 ml',
     name: '210 ml Catering Paper Cup',
-    desc: '210 ml orange floral-printed paper cup for catering, restaurants, events, and beverage service.',
+    desc: '210 ml orange floral-printed paper cup for catering, restaurants, receptions, and events.',
     detailedDesc:
-      'A larger 210 ml orange floral-printed paper cup commonly selected for catering menus, restaurants, receptions, and larger beverage servings.',
-    useCases: ['Catering & banquets', 'Restaurants & bulk supply'],
+      'A generous 210 ml orange floral-printed paper cup suited to marriage halls, outdoor caterers, restaurants, community dining, and bulk event beverage counters.',
+    useCases: [
+      'Marriage halls & outdoor catering events',
+      'Restaurants & buffet beverage stations',
+      'Wholesale event supply stockists',
+    ],
     spec: 'Catering & Events',
-    img: '/orange_sweetestday_210ml_cup_1773857496524.png',
-    alt: '210 ml orange floral Sweetest Day catering paper cups from Laalji Associates',
+    finish: 'Vibrant orange floral design suited for event dining',
+    packagingNote:
+      'Packed in high-volume catering sleeves for easy stacking and counter replenishment.',
+    seoTitle: '210 ml Catering Paper Cup, Gorakhpur',
+    seoDescription:
+      'Bulk 210 ml orange floral catering paper cups in Gorakhpur for wedding halls, caterers, restaurants & events. Contact Laalji Associates for quotes.',
+    img: '/images/products/210ml-catering-paper-cup.webp',
+    alt: '210 ml orange floral printed catering paper cup by Laalji Associates',
     whatsappMessage:
       'Hello Laalji Associates, I would like to enquire about bulk wholesale quotations for 210 ml Catering Paper Cups.',
   },
   {
     id: 'cup-250ml',
+    slug: '250ml-cold-drink-juice-paper-cup',
     size: '250 ml',
     name: '250 ml Cold Drink & Juice Paper Cup',
-    desc: '250 ml tall geometric-printed paper cup for cold drinks, juices, and other large beverage servings.',
+    desc: '250 ml tall geometric-printed paper cup for cold drinks, fresh juices, shakes, and lassi.',
     detailedDesc:
-      'Our largest standard capacity at 250 ml with a geometric cold-drink design, suited to juices, cold beverages, shakes, and high-volume event counters.',
-    useCases: ['Cold drinks & fresh juices', 'Beverage stalls & events'],
+      'Our highest-capacity 250 ml tall geometric-printed paper glass tailored for chilled soft drinks, fresh fruit juices, buttermilk, lassi, and high-volume stalls.',
+    useCases: [
+      'Cold soft drinks & fresh fruit juice corners',
+      'Lassi, shakes & summer beverage stalls',
+      'Festivals, fairs & high-footfall counters',
+    ],
     spec: 'Cold Beverages',
-    img: '/large_colddrink_250ml_cup_1773857535354.png',
-    alt: '250 ml tall geometric-printed cold drink and juice paper cup from Laalji Associates',
+    finish: 'Tall geometric cold-drink pattern design',
+    packagingNote:
+      'Supplied in heavy-duty nested stacks inside cartons for juice bars and bulk wholesalers.',
+    seoTitle: '250 ml Cold Drink Paper Cup, Gorakhpur',
+    seoDescription:
+      'Wholesale 250 ml tall disposable paper glasses in Gorakhpur for cold drinks, fresh juices, lassi & shakes. Direct factory rates from Laalji Associates.',
+    img: '/images/products/250ml-cold-drink-juice-paper-cup.webp',
+    alt: '250 ml tall geometric printed cold drink and juice paper cup by Laalji Associates',
     whatsappMessage:
       'Hello Laalji Associates, I would like to enquire about bulk wholesale quotations for 250 ml Cold Drink & Juice Paper Cups.',
   },
 ];
 
+export function getProductBySlug(slug) {
+  return PRODUCTS.find((item) => item.slug === slug) || null;
+}
+
 /**
- * Optimized WebP derivatives of the manufacturing facility and product range asset pack.
+ * Optimized WebP visuals of the manufacturing setup and cup range.
  */
 export const FACILITY_MEDIA = {
   aboutHero: {
@@ -142,67 +242,112 @@ export const FACILITY_MEDIA = {
     width: 1400,
     height: 700,
     alt: 'Wide view of paper cup manufacturing equipment alongside six cup capacities',
-    caption: 'Overview of paper cup sizing range and production setup',
   },
   wideFloor: {
     src: '/images/facility/02-wide-factory-floor.webp',
     width: 1400,
     height: 787,
     alt: 'Wide factory floor showing paper cup production machinery',
-    caption: 'Wide factory floor view of cup forming equipment',
   },
   paperRollFeed: {
     src: '/images/facility/03-paper-roll-feeding-machine.webp',
     width: 1400,
     height: 787,
     alt: 'Paper roll feeding into a paper cup forming machine',
-    caption: 'Paper roll feeding and blank forming equipment',
   },
   conveyorLine: {
     src: '/images/facility/04-cup-conveyor-production-line.webp',
     width: 1400,
     height: 787,
     alt: 'Formed white paper cups moving along a production conveyor',
-    caption: 'Cup forming and conveyor transfer line',
   },
   stackedCups: {
     src: '/images/facility/05-stacked-white-paper-cups.webp',
     width: 1400,
     height: 787,
     alt: 'Stacked white paper cups arranged after forming for inspection and packing',
-    caption: 'Stacked white paper cups arranged after forming',
   },
   packingCartons: {
     src: '/images/facility/06-cup-packing-and-cartons.webp',
     width: 1400,
     height: 787,
     alt: 'Paper cup stacks alongside corrugated packing cartons',
-    caption: 'Bulk packing and carton preparation area',
   },
   wideProductionLine: {
     src: '/images/facility/07-production-line-wide-view.webp',
     width: 1400,
     height: 787,
     alt: 'Wide angle of parallel paper cup production lines',
-    caption: 'Parallel paper cup production layout',
   },
   productRangeStudio: {
     src: '/images/facility/08-product-range-studio.webp',
     width: 1024,
     height: 576,
     alt: 'Graduated disposable paper cup capacities from 50 ml to 250 ml',
-    caption: 'Full 50 ml to 250 ml cup capacity progression',
+  },
+  cupFormingMachine: {
+    src: '/images/facility/paper-cup-forming-machine.webp',
+    width: 640,
+    height: 640,
+    alt: 'Automated paper cup forming machine feeding paper roll',
+  },
+  cupConveyorLine: {
+    src: '/images/facility/cup-conveyor-stacking-line.webp',
+    width: 640,
+    height: 640,
+    alt: 'Conveyor and stacking line for formed paper cups',
+  },
+  assortedPrintedCups: {
+    src: '/images/facility/assorted-printed-paper-cups.webp',
+    width: 640,
+    height: 640,
+    alt: 'Assorted printed paper cups manufactured at Laalji Associates',
+  },
+  stackedTeaCups: {
+    src: '/images/facility/stacked-tea-paper-cups.webp',
+    width: 640,
+    height: 640,
+    alt: 'Stacked finished red tea paper cups',
+  },
+  facilitySignboard: {
+    src: '/images/facility/gorakhpur-facility-signboard.webp',
+    width: 638,
+    height: 532,
+    alt: 'Laalji Associates factory signboard in Rajendra Nagar, Gorakhpur',
   },
 };
 
+export const B2B_FAQS = [
+  {
+    question: 'What paper cup sizes does Laalji Associates manufacture?',
+    answer:
+      'We manufacture six standard disposable paper cup and glass capacities: 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml to serve espresso counters, tea stalls, cafes, events, and juice corners.',
+  },
+  {
+    question: 'How do wholesale buyers request current cup pricing?',
+    answer:
+      'Because unit pricing depends on capacity selection, paper requirement, and order volume, share your required cup size and approximate quantity via our Contact page, +91 9120222909, or WhatsApp for a direct quotation.',
+  },
+  {
+    question: 'Do you support custom printed cups or bulk wholesale runs?',
+    answer:
+      'Yes. Alongside ready standard prints, we handle wholesale volume supply and custom printed cup enquiries for restaurants, caterers, and regional distributors.',
+  },
+  {
+    question: 'Where is the Laalji Associates manufacturing facility located?',
+    answer:
+      'Our unit is located at Dwarikapuri Colony, Rajendra Nagar, Gorakhnath Road, Gorakhpur, Uttar Pradesh 273015, open Monday through Saturday from 8:00 AM to 7:00 PM.',
+  },
+];
+
+export const GENERAL_WHATSAPP_URL = buildWhatsAppUrl(
+  'Hello Laalji Associates, I would like to enquire about your disposable paper cup manufacturing and wholesale supply.'
+);
+
 export const BULK_QUOTE_WHATSAPP_URL = buildWhatsAppUrl(
-  'Hello Laalji Associates, I would like to request a bulk wholesale quote for disposable paper cups.'
+  'Hello Laalji Associates, I would like to request a bulk quotation for disposable paper cups.'
 );
 
 export const CUSTOM_QUOTE_WHATSAPP_URL = buildWhatsAppUrl(
-  'Hello Laalji Associates, I would like to enquire about bulk orders and available paper cup options.'
-);
-
-export const GENERAL_WHATSAPP_URL = buildWhatsAppUrl(
-  'Hello Laalji Associates, I am visiting www.laalji.in and would like to enquire about your disposable paper cups.'
+  'Hello Laalji Associates, I would like to discuss wholesale quantities, custom cup sizes, or custom printed paper cups.'
 );

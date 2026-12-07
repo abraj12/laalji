@@ -18,6 +18,7 @@ import {
   BUSINESS_NAME,
   CANONICAL_HOME_URL,
   FACILITY_MEDIA,
+  OG_IMAGES,
   PRODUCTS,
   SITE_URL,
 } from '@/data/catalog';
@@ -27,7 +28,7 @@ export const metadata = {
     absolute: 'About Laalji Associates | Paper Cup Manufacturer in Gorakhpur',
   },
   description:
-    'Learn about Laalji Associates, a paper cup and disposable paper glass manufacturer based in Gorakhpur, Uttar Pradesh, supplying multiple cup sizes for business and wholesale requirements.',
+    'Learn about Laalji Associates, a disposable paper cup & paper glass manufacturer in Rajendra Nagar, Gorakhpur serving wholesale buyers across 6 sizes.',
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
@@ -38,22 +39,15 @@ export const metadata = {
     siteName: BUSINESS_NAME,
     title: 'About Laalji Associates | Paper Cup Manufacturer in Gorakhpur',
     description:
-      'Paper cup and disposable paper glass manufacturer in Rajendra Nagar, Gorakhpur, Uttar Pradesh, supplying 50 ml to 250 ml cup capacities for wholesale and commercial buyers.',
-    images: [
-      {
-        url: FACILITY_MEDIA.aboutHero.src,
-        width: FACILITY_MEDIA.aboutHero.width,
-        height: FACILITY_MEDIA.aboutHero.height,
-        alt: FACILITY_MEDIA.aboutHero.alt,
-      },
-    ],
+      'Paper cup and disposable paper glass manufacturer in Rajendra Nagar, Gorakhpur, Uttar Pradesh supplying 50 ml to 250 ml cup capacities.',
+    images: [OG_IMAGES.about],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'About Laalji Associates | Paper Cup Manufacturer in Gorakhpur',
     description:
-      'Discover Laalji Associates in Gorakhpur — manufacturing disposable paper cups from 50 ml to 250 ml for wholesale buyers.',
-    images: [FACILITY_MEDIA.aboutHero.src],
+      'Laalji Associates in Gorakhpur — manufacturing disposable paper cups from 50 ml to 250 ml for wholesale buyers.',
+    images: [OG_IMAGES.about.url],
   },
 };
 
@@ -222,7 +216,7 @@ export default function AboutPage() {
               {PRODUCTS.map((product) => (
                 <Link
                   key={product.id}
-                  href={`/products#${product.id}`}
+                  href={`/products/${product.slug}`}
                   className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.67rem)] min-w-0 bg-[var(--catalogue-bg)] hover:bg-[var(--accent-soft)] rounded-2xl p-4 border border-[var(--border)] transition-colors flex items-center gap-4 group"
                 >
                   <div className="relative w-16 h-16 rounded-xl bg-white border border-[var(--border)] shrink-0 p-1.5">

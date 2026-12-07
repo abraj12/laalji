@@ -8,6 +8,7 @@ import {
   BUSINESS_NAME,
   CANONICAL_HOME_URL,
   FACILITY_MEDIA,
+  OG_IMAGES,
   SITE_URL,
 } from '@/data/catalog';
 
@@ -16,7 +17,7 @@ export const metadata = {
     absolute: 'Paper Cup Manufacturing Facility | Laalji Associates',
   },
   description:
-    "Learn about Laalji Associates' paper cup manufacturing and wholesale supply operations in Gorakhpur, Uttar Pradesh, and explore the paper cup production process.",
+    'Paper cup manufacturing facility at Rajendra Nagar, Gorakhpur producing 50 ml to 250 ml disposable cups with roll feeding, forming & bulk carton packing.',
   alternates: {
     canonical: `${SITE_URL}/facility`,
   },
@@ -27,22 +28,15 @@ export const metadata = {
     siteName: BUSINESS_NAME,
     title: 'Paper Cup Manufacturing Facility | Laalji Associates',
     description:
-      'Overview of paper cup manufacturing stages, roll feeding, cup forming, batch stacking, and bulk packing at Laalji Associates in Gorakhpur.',
-    images: [
-      {
-        url: FACILITY_MEDIA.wideFloor.src,
-        width: FACILITY_MEDIA.wideFloor.width,
-        height: FACILITY_MEDIA.wideFloor.height,
-        alt: FACILITY_MEDIA.wideFloor.alt,
-      },
-    ],
+      'Paper cup manufacturing stages, roll feeding, cup forming, stacking, and bulk packing at Laalji Associates in Gorakhpur.',
+    images: [OG_IMAGES.facility],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Paper Cup Manufacturing Facility | Laalji Associates',
     description:
       'Explore paper cup production stages and wholesale supply operations at Laalji Associates, Gorakhpur.',
-    images: [FACILITY_MEDIA.wideFloor.src],
+    images: [OG_IMAGES.facility.url],
   },
 };
 
@@ -71,13 +65,7 @@ const GALLERY_ITEMS = [
   FACILITY_MEDIA.wideProductionLine,
   FACILITY_MEDIA.paperRollFeed,
   FACILITY_MEDIA.conveyorLine,
-  {
-    src: '/media__1773856550197.png',
-    width: 638,
-    height: 532,
-    alt: 'Laalji Associates factory banner displayed in Dwarikapuri Colony, Rajendra Nagar, Gorakhpur',
-    caption: 'Laalji Associates facility signboard — Rajendra Nagar, Gorakhpur',
-  },
+  FACILITY_MEDIA.facilitySignboard,
 ];
 
 export default function FacilityPage() {
@@ -201,6 +189,31 @@ export default function FacilityPage() {
                   sizes="(max-width: 768px) 94vw, 48vw"
                   className="w-full h-auto object-cover"
                 />
+              </div>
+            </div>
+
+            <div className="mt-10 bg-[var(--surface)] rounded-[var(--radius-card)] p-6 sm:p-8 border border-[var(--border)] shadow-[var(--shadow-card)] flex flex-col md:flex-row gap-8">
+              <div className="w-full md:w-1/2 min-w-0">
+                <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">
+                  Bulk Packaging &amp; Batch Consistency
+                </h3>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  Every production run across our 50 ml, 80 ml, 100 ml, 150 ml,
+                  210 ml, and 250 ml lines goes through rim inspection and clean
+                  sleeve nesting before carton sealing so wholesale stockists and
+                  event buyers receive uniform stacks ready for counter use.
+                </p>
+              </div>
+              <div className="w-full md:w-1/2 min-w-0">
+                <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">
+                  Gorakhpur &amp; Regional Wholesale Dispatch
+                </h3>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  Operating from Dwarikapuri Colony, Rajendra Nagar, Gorakhnath
+                  Road, Gorakhpur (273015), our unit coordinates local pick-up
+                  and commercial wholesale enquiries across Gorakhpur and Uttar
+                  Pradesh Monday through Saturday, 8:00 AM to 7:00 PM.
+                </p>
               </div>
             </div>
           </div>

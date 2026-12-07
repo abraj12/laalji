@@ -18,11 +18,12 @@ export default function HomePage() {
         pageUrl={CANONICAL_HOME_URL}
         pageId={`${SITE_URL}/#catalogue`}
         pageName="Paper Cup Manufacturer in Gorakhpur | Laalji Associates"
-        pageDescription="Disposable paper cup and paper glass manufacturing in Rajendra Nagar, Gorakhpur, Uttar Pradesh — 50 ml to 250 ml wholesale catalogue."
+        pageDescription="Laalji Associates manufactures disposable paper cups (50 ml to 250 ml) in Rajendra Nagar, Gorakhpur for tea, coffee, catering & wholesale bulk supply."
         includeItemList
+        itemUrlMode="productPage"
       />
       <SmoothScrollProvider navbar={<Navbar />}>
-        <main className="flex-grow">
+        <main id="main-content" className="flex-grow">
           <Hero />
           <Features />
           <About />

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, CupSoda } from 'lucide-react';
-import { BUSINESS_NAME } from '@/data/catalog';
+import { BUSINESS_NAME, FACILITY_MEDIA } from '@/data/catalog';
 
 const POINTS = [
   'Automated Cup Forming',
@@ -28,8 +28,8 @@ export default function About() {
             <div className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-4">
               <div className="relative rounded-2xl overflow-hidden w-full h-44 sm:h-52 shadow-sm border border-[var(--border)]">
                 <Image
-                  src="/red_yellow_green_paper_cups_1773856760723.png"
-                  alt="Assorted printed paper cups with sleeves"
+                  src={FACILITY_MEDIA.assortedPrintedCups.src}
+                  alt={FACILITY_MEDIA.assortedPrintedCups.alt}
                   fill
                   sizes="(max-width: 1024px) 46vw, 24vw"
                   className="object-cover"
@@ -37,8 +37,8 @@ export default function About() {
               </div>
               <div className="relative rounded-2xl overflow-hidden w-full h-56 sm:h-64 shadow-sm border border-[var(--border)]">
                 <Image
-                  src="/stack_of_red_tea_cups_1773856775041.png"
-                  alt="Stack of red printed tea paper cups"
+                  src={FACILITY_MEDIA.stackedTeaCups.src}
+                  alt={FACILITY_MEDIA.stackedTeaCups.alt}
                   fill
                   sizes="(max-width: 1024px) 46vw, 24vw"
                   className="object-cover"
@@ -48,8 +48,8 @@ export default function About() {
             <div className="flex-1 min-w-0 flex flex-col gap-3 sm:gap-4 pt-6 sm:pt-10">
               <div className="relative rounded-2xl overflow-hidden w-full h-56 sm:h-64 shadow-sm border border-[var(--border)]">
                 <Image
-                  src="/paper_cup_machine_1_1773857554013.png"
-                  alt="Automated paper cup forming machine"
+                  src={FACILITY_MEDIA.cupFormingMachine.src}
+                  alt={FACILITY_MEDIA.cupFormingMachine.alt}
                   fill
                   sizes="(max-width: 1024px) 46vw, 24vw"
                   className="object-cover"
@@ -57,8 +57,8 @@ export default function About() {
               </div>
               <div className="relative rounded-2xl overflow-hidden w-full h-44 sm:h-52 shadow-sm border border-[var(--border)]">
                 <Image
-                  src="/paper_cup_machine_2_1773857569696.png"
-                  alt="Paper cup conveyor and stacking line"
+                  src={FACILITY_MEDIA.cupConveyorLine.src}
+                  alt={FACILITY_MEDIA.cupConveyorLine.alt}
                   fill
                   sizes="(max-width: 1024px) 46vw, 24vw"
                   className="object-cover"

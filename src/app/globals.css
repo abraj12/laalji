@@ -29,7 +29,14 @@
 @layer base {
   html {
     scroll-behavior: auto;
+    scroll-padding-top: 76px;
     overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

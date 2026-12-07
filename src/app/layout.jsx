@@ -4,7 +4,12 @@ import {
   Pacifico,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
-import { BUSINESS_NAME, CANONICAL_HOME_URL, SITE_URL } from '@/data/catalog';
+import {
+  BUSINESS_NAME,
+  CANONICAL_HOME_URL,
+  OG_IMAGES,
+  SITE_URL,
+} from '@/data/catalog';
 import './globals.css';
 
 const inter = Inter({
@@ -40,7 +45,7 @@ export const metadata = {
     template: `%s | ${BUSINESS_NAME}`,
   },
   description:
-    'Laalji Associates is a disposable paper cup and paper glass manufacturer in Rajendra Nagar, Gorakhpur, Uttar Pradesh, supplying 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml capacities for wholesale and bulk requirements.',
+    'Laalji Associates manufactures disposable paper cups (50 ml to 250 ml) in Rajendra Nagar, Gorakhpur for tea, coffee, catering & wholesale bulk supply.',
   keywords: [
     'Laalji Associates',
     'paper cup manufacturer in Gorakhpur',
@@ -67,22 +72,15 @@ export const metadata = {
     siteName: BUSINESS_NAME,
     title: `Paper Cup Manufacturer in Gorakhpur | ${BUSINESS_NAME}`,
     description:
-      'Paper cup and disposable paper glass manufacturing in Gorakhpur, Uttar Pradesh — 50 ml to 250 ml wholesale catalogue.',
-    images: [
-      {
-        url: '/hero-bg-poster.jpg',
-        width: 1280,
-        height: 720,
-        alt: 'Laalji Associates paper cup manufacturing production line',
-      },
-    ],
+      'Disposable paper cup manufacturing in Rajendra Nagar, Gorakhpur — 50 ml to 250 ml wholesale catalogue.',
+    images: [OG_IMAGES.home],
   },
   twitter: {
     card: 'summary_large_image',
     title: `Paper Cup Manufacturer in Gorakhpur | ${BUSINESS_NAME}`,
     description:
-      'Disposable paper cup manufacturing in Gorakhpur — 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml wholesale catalogue.',
-    images: ['/hero-bg-poster.jpg'],
+      'Disposable paper cup manufacturing in Gorakhpur — 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml wholesale range.',
+    images: [OG_IMAGES.home.url],
   },
   robots: {
     index: true,
@@ -95,9 +93,6 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  icons: {
-    icon: 'data:,',
-  },
 };
 
 export default function RootLayout({ children }) {
@@ -107,6 +102,12 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${pacifico.variable}`}
     >
       <body className="antialiased selection:bg-[#1f6b4f] selection:text-white">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[var(--accent)] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>

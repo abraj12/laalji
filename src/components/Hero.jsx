@@ -1,79 +1,16 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
 import { ArrowRight, CupSoda, Phone } from 'lucide-react';
+import HeroBackgroundVideo from '@/components/HeroBackgroundVideo';
 import { PHONE_DISPLAY, PHONE_HREF } from '@/data/catalog';
-import { scrollToSection } from '@/lib/scroll';
 
 export default function Hero() {
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return undefined;
-
-    video.muted = true;
-    video.defaultMuted = true;
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    if (prefersReducedMotion) {
-      video.pause();
-      return undefined;
-    }
-
-    const mobileQuery = window.matchMedia('(max-width: 767px)');
-
-    const applyVideoSource = (isMobile) => {
-      const nextSrc = isMobile ? '/hero-bg-mobile.mp4' : '/hero-bg.mp4';
-      const nextPoster = isMobile
-        ? '/hero-bg-mobile-poster.jpg'
-        : '/hero-bg-poster.jpg';
-
-      if (video.getAttribute('src') !== nextSrc) {
-        video.poster = nextPoster;
-        video.setAttribute('src', nextSrc);
-        video.muted = true;
-        video.defaultMuted = true;
-        video.load();
-      }
-
-      video.play().catch(() => {});
-    };
-
-    applyVideoSource(mobileQuery.matches);
-
-    const handleChange = (event) => {
-      applyVideoSource(event.matches);
-    };
-
-    mobileQuery.addEventListener('change', handleChange);
-    return () => {
-      mobileQuery.removeEventListener('change', handleChange);
-    };
-  }, []);
-
   return (
     <section
       id="home"
       className="relative min-h-[100svh] flex items-center pt-24 pb-20 sm:pt-28 sm:pb-24 overflow-hidden z-0"
     >
-      {/* Muted, optimized factory background video (right-half crop on mobile) */}
-      <div className="absolute inset-0 z-[-2] bg-cover bg-center bg-[url('/hero-bg-mobile-poster.jpg')] md:bg-[url('/hero-bg-poster.jpg')]">
-        <video
-          ref={videoRef}
-          className="w-full h-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          disablePictureInPicture
-          aria-hidden="true"
-          tabIndex={-1}
-        />
+      {/* Breakpoint-matched poster paints immediately; muted video hydrates post-paint */}
+      <div className="absolute inset-0 z-[-2] bg-[#111915] bg-cover bg-center bg-[url('/hero-bg-mobile-poster.jpg')] md:bg-[url('/hero-bg-poster.jpg')]">
+        <HeroBackgroundVideo />
       </div>
 
       {/* Scrim for legible foreground typography */}
@@ -104,7 +41,7 @@ export default function Hero() {
             className="flex items-center gap-4 bg-[#17211d]/90 border border-white/20 rounded-2xl px-4 sm:px-5 py-3.5 mb-8 sm:mb-9 w-full max-w-md min-w-0"
           >
             <div className="bg-[#1f6b4f] p-2.5 rounded-xl shrink-0 text-white">
-              <CupSoda size={22} />
+              <CupSoda size={22} aria-hidden="true" />
             </div>
             <p className="text-white text-lg sm:text-xl font-bold leading-tight min-w-0">
               50 ml to 250 ml Paper Cups
@@ -118,28 +55,26 @@ export default function Hero() {
           >
             <a
               href="#products"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('#products');
-              }}
               className="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-[#1f6b4f] hover:bg-[#18563f] text-white px-7 py-4 rounded-xl font-bold text-base transition-colors shadow-lg tracking-wide group"
             >
               <span>Browse Cup Catalogue</span>
               <ArrowRight
                 size={19}
                 className="group-hover:translate-x-1 transition-transform"
+                aria-hidden="true"
               />
             </a>
             <a
               href={PHONE_HREF}
+              aria-label={`Call Laalji Associates at ${PHONE_DISPLAY}`}
               className="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-7 py-4 rounded-xl font-bold text-base transition-colors font-mono"
             >
-              <Phone size={18} className="text-emerald-300 shrink-0" />
+              <Phone size={18} className="text-emerald-300 shrink-0" aria-hidden="true" />
               <span>{PHONE_DISPLAY}</span>
             </a>
           </div>
 
-          {/* Verified Summary Metrics */}
+          {/* Summary Metrics */}
           <dl
             data-hero-stagger
             className="mt-12 sm:mt-14 w-full flex flex-wrap gap-x-8 sm:gap-x-12 gap-y-5 border-t border-white/15 pt-8 max-w-2xl"

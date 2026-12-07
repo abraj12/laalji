@@ -1,9 +1,11 @@
 import {
+  B2B_FAQS,
   BUSINESS_ADDRESS,
   BUSINESS_GEO,
   BUSINESS_NAME,
   CANONICAL_HOME_URL,
   EMAIL_ADDRESS,
+  OG_IMAGES,
   PHONE_DISPLAY,
   PRODUCTS,
   SITE_URL,
@@ -18,7 +20,9 @@ export default function StructuredData({
   pageDescription = 'Disposable paper cup and paper glass manufacturer in Rajendra Nagar, Gorakhpur, Uttar Pradesh.',
   breadcrumbs = null,
   includeItemList = false,
-  itemBasePath = '',
+  itemUrlMode = 'productPage',
+  includeFaq = false,
+  productEntity = null,
 }) {
   const graph = [
     {
@@ -35,7 +39,7 @@ export default function StructuredData({
       '@id': `${SITE_URL}/#organization`,
       name: BUSINESS_NAME,
       url: CANONICAL_HOME_URL,
-      image: `${SITE_URL}/hero-bg-poster.jpg`,
+      image: `${SITE_URL}${OG_IMAGES.home.url}`,
       description:
         'Paper cup and disposable paper glass manufacturing factory in Rajendra Nagar, Gorakhpur, Uttar Pradesh, supplying 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml paper cups for wholesale and bulk orders.',
       telephone: PHONE_DISPLAY,
@@ -92,6 +96,17 @@ export default function StructuredData({
             },
           }
         : {}),
+      ...(productEntity
+        ? {
+            mainEntity: {
+              '@type': 'Thing',
+              name: productEntity.name,
+              description: productEntity.detailedDesc,
+              image: `${SITE_URL}${productEntity.img}`,
+              url: pageUrl,
+            },
+          }
+        : {}),
       ...(breadcrumbs
         ? {
             breadcrumb: {
@@ -116,10 +131,6 @@ export default function StructuredData({
   }
 
   if (includeItemList) {
-    const normalizedBase = itemBasePath
-      ? `${SITE_URL}${itemBasePath}`
-      : CANONICAL_HOME_URL;
-
     graph.push({
       '@type': 'ItemList',
       '@id': `${SITE_URL}/#product-list`,
@@ -132,7 +143,25 @@ export default function StructuredData({
           name: product.name,
           description: product.desc,
           image: `${SITE_URL}${product.img}`,
-          url: `${normalizedBase}#${product.id}`,
+          url:
+            itemUrlMode === 'productPage'
+              ? `${SITE_URL}/products/${product.slug}`
+              : `${CANONICAL_HOME_URL}#${product.id}`,
+        },
+      })),
+    });
+  }
+
+  if (includeFaq) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: B2B_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
         },
       })),
     });
