@@ -9,7 +9,7 @@ import {
   Phone,
 } from 'lucide-react';
 import InnerPageLayout from '@/components/InnerPageLayout';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PageHero from '@/components/PageHero';
 import StructuredData from '@/components/StructuredData';
 import {
   BULK_QUOTE_WHATSAPP_URL,
@@ -112,81 +112,43 @@ export default function ProductsPage() {
         itemBasePath="/products"
       />
       <InnerPageLayout>
-        {/* Intro & Studio Lineup Banner */}
-        <section className="py-12 sm:py-16 bg-[var(--surface)] border-b border-[var(--border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs
-              items={[{ name: 'Home', href: '/' }, { name: 'Products' }]}
-            />
-
-            <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-              <div className="w-full lg:w-1/2 min-w-0">
-                <p className="font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-3">
-                  Wholesale Catalogue
-                </p>
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[var(--text-primary)] leading-[1.12] mb-5">
-                  Disposable Paper Cups for Tea, Coffee, Beverages and More
-                </h1>
-                <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-6">
-                  Laalji Associates supplies disposable paper cups and paper
-                  glasses in six practical capacities—50 ml, 80 ml, 100 ml, 150
-                  ml, 210 ml, and 250 ml—for retailers, tea stalls, cafés,
-                  catering services, and wholesale buyers in Gorakhpur, Uttar
-                  Pradesh. Because pricing depends on capacity selection and
-                  order volume, all quotations are provided directly on request.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition-colors"
-                  >
-                    <span>Request Bulk Quotation</span>
-                    <ArrowRight size={16} />
-                  </Link>
-                  <a
-                    href={BULK_QUOTE_WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[var(--catalogue-bg)] hover:bg-[var(--accent-soft)] text-[var(--text-primary)] border border-[var(--border)] font-semibold px-5 py-3.5 rounded-xl text-sm transition-colors"
-                  >
-                    <MessageSquare size={16} className="text-[var(--accent)]" />
-                    <span>WhatsApp Desk</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-                </div>
-              </div>
-
-              <div className="w-full lg:w-1/2 min-w-0">
-                <figure className="rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--catalogue-bg)] shadow-[var(--shadow-card)]">
-                  <Image
-                    src={FACILITY_MEDIA.productRangeStudio.src}
-                    alt={FACILITY_MEDIA.productRangeStudio.alt}
-                    width={FACILITY_MEDIA.productRangeStudio.width}
-                    height={FACILITY_MEDIA.productRangeStudio.height}
-                    priority
-                    sizes="(max-width: 1024px) 94vw, 48vw"
-                    className="w-full h-auto object-cover"
-                  />
-                  <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] bg-[var(--surface)] border-t border-[var(--border)]">
-                    {FACILITY_MEDIA.productRangeStudio.caption}
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
+        <PageHero
+          breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Products' }]}
+          title="Disposable Paper Cups for Tea, Coffee, Beverages and More"
+          description="Six paper cup capacities from 50 ml to 250 ml manufactured in Rajendra Nagar, Gorakhpur for retail, hospitality, catering, and wholesale supply."
+          heroImage={FACILITY_MEDIA.productRangeStudio}
+        >
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition-colors"
+            >
+              <span>Request Bulk Quotation</span>
+              <ArrowRight size={16} />
+            </Link>
+            <a
+              href={BULK_QUOTE_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/25 lg:bg-[var(--catalogue-bg)] lg:hover:bg-[var(--accent-soft)] lg:text-[var(--text-primary)] lg:border-[var(--border)] font-semibold px-5 py-3.5 rounded-xl text-sm transition-colors"
+            >
+              <MessageSquare
+                size={16}
+                className="text-emerald-300 lg:text-[var(--accent)]"
+              />
+              <span>WhatsApp Desk</span>
+              <ArrowUpRight size={15} />
+            </a>
           </div>
-        </section>
+        </PageHero>
 
         {/* Six Product Cards using Existing Real Product Images */}
         <section className="py-14 sm:py-20 bg-[var(--catalogue-bg)] border-b border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-10">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-2">
+            <div className="mb-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
                 Available Paper Cup Sizes (50 ml – 250 ml)
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Select any size below to enquire directly via our contact form or
-                WhatsApp.
-              </p>
             </div>
 
             <ul className="flex flex-wrap gap-6 list-none p-0 m-0">
@@ -271,12 +233,9 @@ export default function ProductsPage() {
         <section className="py-14 sm:py-20 bg-[var(--surface)] border-b border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-8">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
                 Capacity Selection Guide
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Compare all six disposable paper cup capacities side by side.
-              </p>
             </div>
 
             <div className="flex flex-col gap-3 mb-5">
@@ -315,14 +274,9 @@ export default function ProductsPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-[var(--surface)] rounded-[var(--radius-card)] p-6 sm:p-8 border border-[var(--border)] shadow-[var(--shadow-card)] flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
               <div className="max-w-2xl">
-                <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+                <h2 className="text-2xl font-bold text-[var(--text-primary)]">
                   Request a Bulk Quotation
                 </h2>
-                <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                  Share the cup capacity you need, your intended beverage or
-                  catering application, and your approximate requirement so our
-                  Gorakhpur team can respond with current details.
-                </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
                 <Link

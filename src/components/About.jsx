@@ -72,9 +72,6 @@ export default function About() {
             data-reveal
             className="w-full lg:w-1/2 min-w-0 flex flex-col items-start"
           >
-            <span className="inline-block font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-3">
-              About The Factory
-            </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--text-primary)] mb-5 sm:mb-6 leading-[1.1]">
               Gorakhpur&apos;s Dedicated
               <span className="block text-[var(--accent)]">

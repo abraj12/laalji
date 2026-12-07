@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Layers, MapPin, PackageCheck, Settings2 } from 'lucide-react';
 import InnerPageLayout from '@/components/InnerPageLayout';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PageHero from '@/components/PageHero';
 import StructuredData from '@/components/StructuredData';
 import {
   BUSINESS_NAME,
@@ -97,65 +97,25 @@ export default function FacilityPage() {
         breadcrumbs={breadcrumbs}
       />
       <InnerPageLayout>
-        {/* Introduction */}
-        <section className="py-12 sm:py-16 bg-[var(--surface)] border-b border-[var(--border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs
-              items={[{ name: 'Home', href: '/' }, { name: 'Facility' }]}
-            />
-
-            <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-              <div className="w-full lg:w-1/2 min-w-0">
-                <p className="font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-3">
-                  Manufacturing &amp; Operations
-                </p>
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[var(--text-primary)] leading-[1.12] mb-5">
-                  Paper Cup Manufacturing and Production Facility
-                </h1>
-                <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-6">
-                  Located at Dwarikapuri Colony, Rajendra Nagar, Gorakhnath
-                  Road in Gorakhpur, Uttar Pradesh, Laalji Associates operates
-                  dedicated manufacturing and wholesale supply operations for
-                  50 ml to 250 ml disposable paper cups.
-                </p>
-                <span className="inline-flex items-center gap-2 bg-[var(--accent-soft)] text-[var(--accent)] font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-[var(--border)]">
-                  <MapPin size={15} className="shrink-0" />
-                  <span>Rajendra Nagar, Gorakhpur — 273015</span>
-                </span>
-              </div>
-
-              <div className="w-full lg:w-1/2 min-w-0">
-                <figure className="rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--catalogue-bg)] shadow-[var(--shadow-card)]">
-                  <Image
-                    src={FACILITY_MEDIA.wideFloor.src}
-                    alt={FACILITY_MEDIA.wideFloor.alt}
-                    width={FACILITY_MEDIA.wideFloor.width}
-                    height={FACILITY_MEDIA.wideFloor.height}
-                    priority
-                    sizes="(max-width: 1024px) 94vw, 48vw"
-                    className="w-full h-auto object-cover"
-                  />
-                  <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] bg-[var(--surface)] border-t border-[var(--border)]">
-                    {FACILITY_MEDIA.wideFloor.caption}
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Facility' }]}
+          title="Paper Cup Manufacturing and Production Facility"
+          description="Dedicated manufacturing and wholesale supply operations in Dwarikapuri Colony, Rajendra Nagar, Gorakhpur for 50 ml to 250 ml disposable paper cups."
+          heroImage={FACILITY_MEDIA.wideFloor}
+        >
+          <span className="inline-flex items-center gap-2 bg-white/15 text-emerald-200 border border-white/25 lg:bg-[var(--accent-soft)] lg:text-[var(--accent)] lg:border-[var(--border)] font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl">
+            <MapPin size={15} className="shrink-0" />
+            <span>Rajendra Nagar, Gorakhpur — 273015</span>
+          </span>
+        </PageHero>
 
         {/* Broad Manufacturing Overview */}
         <section className="py-14 sm:py-20 bg-[var(--catalogue-bg)] border-b border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-3">
+            <div className="max-w-3xl mb-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
                 Paper Cup Production Workflow Overview
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                Standard disposable paper cup manufacturing moves through three
-                broad operational stages—from raw paper feeding through cup
-                shaping to finished carton packing for wholesale dispatch.
-              </p>
             </div>
 
             <div className="flex flex-col md:flex-row gap-6">
@@ -166,13 +126,8 @@ export default function FacilityPage() {
                     key={stage.step}
                     className="w-full md:flex-1 min-w-0 bg-[var(--surface)] rounded-[var(--radius-card)] p-6 border border-[var(--border)] shadow-[var(--shadow-card)]"
                   >
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
-                        <Icon size={20} />
-                      </div>
-                      <span className="font-mono text-xs font-bold text-stone-400">
-                        STAGE {stage.step}
-                      </span>
+                    <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center mb-4">
+                      <Icon size={20} />
                     </div>
                     <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">
                       {stage.title}
@@ -190,21 +145,17 @@ export default function FacilityPage() {
         {/* Production Gallery */}
         <section className="py-14 sm:py-20 bg-[var(--surface)] border-b border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-3">
+            <div className="max-w-3xl mb-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
                 Production Line &amp; Facility Visuals
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Paper cup forming machinery, conveyor handling, and our
-                Gorakhpur facility signage.
-              </p>
             </div>
 
             <div className="flex flex-wrap gap-6">
               {GALLERY_ITEMS.map((item) => (
-                <figure
+                <div
                   key={item.src}
-                  className="w-full md:w-[calc(50%-0.75rem)] min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--catalogue-bg)] shadow-[var(--shadow-card)] flex flex-col justify-between"
+                  className="w-full md:w-[calc(50%-0.75rem)] min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--catalogue-bg)] shadow-[var(--shadow-card)]"
                 >
                   <div className="relative w-full aspect-[16/9] bg-stone-100">
                     <Image
@@ -215,10 +166,7 @@ export default function FacilityPage() {
                       className="object-cover"
                     />
                   </div>
-                  <figcaption className="px-4 py-3 text-xs text-[var(--text-secondary)] bg-[var(--surface)] border-t border-[var(--border)]">
-                    {item.caption}
-                  </figcaption>
-                </figure>
+                </div>
               ))}
             </div>
           </div>
@@ -228,17 +176,13 @@ export default function FacilityPage() {
         <section className="py-14 sm:py-20 bg-[var(--catalogue-bg)] border-b border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-8">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
                 Finished Cups &amp; Wholesale Packaging
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Once formed, cups are stacked and arranged into cartons for bulk
-                and wholesale requirements across our six standard sizes.
-              </p>
             </div>
 
             <div className="flex flex-col md:flex-row gap-6">
-              <figure className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+              <div className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
                   src={FACILITY_MEDIA.stackedCups.src}
                   alt={FACILITY_MEDIA.stackedCups.alt}
@@ -247,11 +191,8 @@ export default function FacilityPage() {
                   sizes="(max-width: 768px) 94vw, 48vw"
                   className="w-full h-auto object-cover"
                 />
-                <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] border-t border-[var(--border)]">
-                  {FACILITY_MEDIA.stackedCups.caption}
-                </figcaption>
-              </figure>
-              <figure className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+              </div>
+              <div className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
                   src={FACILITY_MEDIA.packingCartons.src}
                   alt={FACILITY_MEDIA.packingCartons.alt}
@@ -260,10 +201,7 @@ export default function FacilityPage() {
                   sizes="(max-width: 768px) 94vw, 48vw"
                   className="w-full h-auto object-cover"
                 />
-                <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] border-t border-[var(--border)]">
-                  {FACILITY_MEDIA.packingCartons.caption}
-                </figcaption>
-              </figure>
+              </div>
             </div>
           </div>
         </section>
@@ -272,13 +210,9 @@ export default function FacilityPage() {
         <section className="py-12 sm:py-16 bg-[var(--surface)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+              <h2 className="text-2xl font-bold text-[var(--text-primary)]">
                 Discuss Your Bulk Paper Cup Requirement
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Connect with our Gorakhpur team regarding sizes, stock
-                availability, or factory enquiries.
-              </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link

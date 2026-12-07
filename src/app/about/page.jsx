@@ -8,11 +8,10 @@ import {
   MapPin,
   Package,
   Store,
-  Users,
   Utensils,
 } from 'lucide-react';
 import InnerPageLayout from '@/components/InnerPageLayout';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PageHero from '@/components/PageHero';
 import StructuredData from '@/components/StructuredData';
 import {
   BUSINESS_ADDRESS,
@@ -108,52 +107,17 @@ export default function AboutPage() {
         breadcrumbs={breadcrumbs}
       />
       <InnerPageLayout>
-        {/* Hero & Introduction */}
-        <section className="py-12 sm:py-16 bg-[var(--surface)] border-b border-[var(--border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'About' }]} />
-
-            <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-              <div className="w-full lg:w-1/2 min-w-0">
-                <p className="font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-3">
-                  Company Profile
-                </p>
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[var(--text-primary)] leading-[1.12] mb-5">
-                  About Laalji Associates – Paper Cup Manufacturing in Gorakhpur
-                </h1>
-                <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-6">
-                  Laalji Associates is a paper cup and disposable paper glass
-                  manufacturer and wholesale supplier located at Rajendra Nagar,
-                  Gorakhpur, Uttar Pradesh, India, serving commercial buyers with
-                  six standardized cup capacities.
-                </p>
-                <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--text-secondary)]">
-                  <span className="inline-flex items-center gap-2 bg-[var(--accent-soft)] text-[var(--accent)] font-semibold px-3.5 py-2 rounded-xl border border-[var(--border)]">
-                    <MapPin size={15} className="shrink-0" />
-                    <span>Gorakhpur, Uttar Pradesh, India</span>
-                  </span>
-                </div>
-              </div>
-
-              <div className="w-full lg:w-1/2 min-w-0">
-                <figure className="rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--catalogue-bg)] shadow-[var(--shadow-card)]">
-                  <Image
-                    src={FACILITY_MEDIA.aboutHero.src}
-                    alt={FACILITY_MEDIA.aboutHero.alt}
-                    width={FACILITY_MEDIA.aboutHero.width}
-                    height={FACILITY_MEDIA.aboutHero.height}
-                    priority
-                    sizes="(max-width: 1024px) 94vw, 48vw"
-                    className="w-full h-auto object-cover"
-                  />
-                  <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] bg-[var(--surface)] border-t border-[var(--border)]">
-                    {FACILITY_MEDIA.aboutHero.caption}
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'About' }]}
+          title="About Laalji Associates – Paper Cup Manufacturing in Gorakhpur"
+          description="Paper cup and disposable paper glass manufacturer and wholesale supplier in Rajendra Nagar, Gorakhpur, serving buyers with six cup capacities from 50 ml to 250 ml."
+          heroImage={FACILITY_MEDIA.aboutHero}
+        >
+          <span className="inline-flex items-center gap-2 bg-white/15 text-emerald-200 border border-white/25 lg:bg-[var(--accent-soft)] lg:text-[var(--accent)] lg:border-[var(--border)] font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl">
+            <MapPin size={15} className="shrink-0" />
+            <span>Gorakhpur, Uttar Pradesh, India</span>
+          </span>
+        </PageHero>
 
         {/* Our Company */}
         <section className="py-14 sm:py-20 bg-[var(--catalogue-bg)] border-b border-[var(--border)]">
@@ -242,14 +206,9 @@ export default function AboutPage() {
         <section className="py-14 sm:py-20 bg-[var(--surface)] border-b border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <p className="font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-2">
-                  Product Range
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
-                  What We Manufacture
-                </h2>
-              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
+                What We Manufacture
+              </h2>
               <Link
                 href="/products"
                 className="inline-flex items-center gap-2 text-sm font-bold text-[var(--accent)] hover:text-[var(--accent-hover)]"
@@ -292,18 +251,10 @@ export default function AboutPage() {
         {/* Who We Serve */}
         <section className="py-14 sm:py-20 bg-[var(--catalogue-bg)] border-b border-[var(--border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl mb-10">
-              <div className="inline-flex items-center gap-2 font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-2">
-                <Users size={14} />
-                <span>Applications</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mb-3">
+            <div className="max-w-2xl mb-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
                 Who We Serve
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Our cup capacities are designed to match the everyday serving
-                needs of these commercial and wholesale buyer groups:
-              </p>
             </div>
 
             <div className="flex flex-wrap gap-5 mb-12">
@@ -330,7 +281,7 @@ export default function AboutPage() {
 
             {/* Supporting Manufacturing & Cup Visuals */}
             <div className="flex flex-col md:flex-row gap-6">
-              <figure className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+              <div className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
                   src={FACILITY_MEDIA.paperRollFeed.src}
                   alt={FACILITY_MEDIA.paperRollFeed.alt}
@@ -339,11 +290,8 @@ export default function AboutPage() {
                   sizes="(max-width: 768px) 94vw, 48vw"
                   className="w-full h-auto object-cover"
                 />
-                <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] border-t border-[var(--border)]">
-                  {FACILITY_MEDIA.paperRollFeed.caption}
-                </figcaption>
-              </figure>
-              <figure className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+              </div>
+              <div className="w-full md:w-1/2 min-w-0 rounded-[var(--radius-card)] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
                 <Image
                   src={FACILITY_MEDIA.stackedCups.src}
                   alt={FACILITY_MEDIA.stackedCups.alt}
@@ -352,10 +300,7 @@ export default function AboutPage() {
                   sizes="(max-width: 768px) 94vw, 48vw"
                   className="w-full h-auto object-cover"
                 />
-                <figcaption className="px-4 py-2.5 text-xs text-[var(--text-secondary)] border-t border-[var(--border)]">
-                  {FACILITY_MEDIA.stackedCups.caption}
-                </figcaption>
-              </figure>
+              </div>
             </div>
           </div>
         </section>
@@ -364,13 +309,9 @@ export default function AboutPage() {
         <section className="py-12 sm:py-16 bg-[var(--surface)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+              <h2 className="text-2xl font-bold text-[var(--text-primary)]">
                 Continue Exploring Laalji Associates
               </h2>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                Review individual cup capacities, browse our manufacturing overview,
-                or send a bulk quotation enquiry.
-              </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link

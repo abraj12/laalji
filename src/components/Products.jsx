@@ -6,7 +6,6 @@ import {
   Mail,
   MessageSquare,
   Phone,
-  Sparkles,
 } from 'lucide-react';
 import {
   BULK_QUOTE_WHATSAPP_URL,
@@ -33,20 +32,12 @@ export default function Products() {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 pb-8 border-b border-[var(--border)]"
         >
           <div className="max-w-2xl min-w-0">
-            <p className="font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-3">
-              OUR PRODUCTS
-            </p>
             <h2
               id="products-heading"
-              className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold text-[var(--text-primary)] leading-[1.12] mb-3"
+              className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold text-[var(--text-primary)] leading-[1.12]"
             >
               Paper Cups for Every Serving Need
             </h2>
-            <p className="text-[var(--text-secondary)] text-base sm:text-lg leading-relaxed">
-              Our catalogue covers six cup capacities from 50 ml to 250 ml for
-              tea, coffee, catering, and cold beverage service. Contact us for
-              wholesale pricing and bulk quantities.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -149,18 +140,9 @@ export default function Products() {
           className="bg-[var(--surface)] rounded-[var(--radius-card)] p-6 sm:p-8 border border-[var(--border)] shadow-[var(--shadow-card)] flex flex-col lg:flex-row lg:items-center justify-between gap-6"
         >
           <div className="flex-1 min-w-0 max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-[var(--accent)] text-xs font-semibold tracking-[0.16em] uppercase mb-2">
-              <Sparkles size={14} className="shrink-0" />
-              <span>Bulk &amp; Custom Printing</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-2">
+            <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
               Need Custom Sizes or Branded Cup Printing?
             </h3>
-            <p className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed">
-              Reach our Gorakhpur sales desk for wholesale quotations, custom
-              capacities, or branded print enquiries via WhatsApp, phone, or
-              email.
-            </p>
           </div>
 
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">

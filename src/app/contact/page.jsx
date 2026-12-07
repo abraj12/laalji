@@ -10,7 +10,7 @@ import {
   Phone,
 } from 'lucide-react';
 import InnerPageLayout from '@/components/InnerPageLayout';
-import Breadcrumbs from '@/components/Breadcrumbs';
+import PageHero from '@/components/PageHero';
 import StructuredData from '@/components/StructuredData';
 import EnquiryForm from '@/components/EnquiryForm';
 import LazyMapEmbed from '@/components/LazyMapEmbed';
@@ -80,27 +80,11 @@ export default function ContactPage() {
         breadcrumbs={breadcrumbs}
       />
       <InnerPageLayout>
-        <section className="py-12 sm:py-16 bg-[var(--surface)] border-b border-[var(--border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Breadcrumbs
-              items={[{ name: 'Home', href: '/' }, { name: 'Contact' }]}
-            />
-
-            <div className="max-w-3xl">
-              <p className="font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-3">
-                Wholesale &amp; Factory Desk
-              </p>
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[var(--text-primary)] leading-[1.12] mb-4">
-                Contact Laalji Associates for Paper Cup Enquiries
-              </h1>
-              <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-                Reach out to our Rajendra Nagar, Gorakhpur office regarding any
-                of our six paper cup capacities (50 ml to 250 ml), current
-                pricing, or bulk wholesale requirements.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Contact' }]}
+          title="Contact Laalji Associates for Paper Cup Enquiries"
+          description="Reach out to our Rajendra Nagar, Gorakhpur desk regarding 50 ml to 250 ml paper cup capacities, current pricing, or bulk wholesale requirements."
+        />
 
         <section className="py-12 sm:py-16 bg-[var(--catalogue-bg)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -174,7 +158,7 @@ export default function ContactPage() {
                     </div>
                     <div className="min-w-0">
                       <h2 className="font-bold text-[var(--text-primary)] text-xs uppercase tracking-wider mb-1">
-                        Reported Working Hours
+                        Working Hours
                       </h2>
                       <p className="text-sm sm:text-base text-[var(--text-primary)]">
                         {WORKING_HOURS.summary}

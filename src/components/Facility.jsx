@@ -46,19 +46,11 @@ export default function Facility() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           data-reveal
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-12"
         >
-          <span className="inline-block font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-3">
-            Our Facility
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--text-primary)] mb-4 sm:mb-5">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--text-primary)]">
             Manufacturing Facility
           </h2>
-          <p className="text-[var(--text-secondary)] text-base sm:text-lg">
-            Equipped with automated paper cup forming machinery in Rajendra
-            Nagar, Gorakhpur, supporting consistent rim curling, forming, and
-            batch inspection.
-          </p>
         </div>
 
         {/* Metrics Flex Row */}
@@ -93,11 +85,6 @@ export default function Facility() {
                 sizes="(max-width: 1024px) 94vw, 48vw"
                 className="object-cover transform group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end">
-                <p className="text-white font-semibold p-5 sm:p-6 text-base sm:text-lg tracking-wide">
-                  {FACILITY_IMAGES[0].caption}
-                </p>
-              </div>
             </div>
           </div>
 

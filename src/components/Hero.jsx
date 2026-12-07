@@ -83,13 +83,10 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full">
         <div className="flex flex-col items-start max-w-3xl min-w-0">
           <div data-hero-stagger className="w-full min-w-0">
-            <h1 className="text-[2.35rem] sm:text-6xl md:text-7xl lg:text-[5rem] font-extrabold text-white leading-[0.98] tracking-tight mb-4 break-words">
+            <h1 className="text-[2.35rem] sm:text-6xl md:text-7xl lg:text-[5rem] font-extrabold text-white leading-[0.98] tracking-tight mb-6 sm:mb-7 break-words">
               LAALJI
               <span className="block text-emerald-300 mt-1">ASSOCIATES</span>
             </h1>
-            <p className="font-mono text-stone-200/90 text-xs sm:text-sm font-semibold tracking-[0.2em] sm:tracking-[0.24em] uppercase mb-6 sm:mb-7">
-              Paper Cup &amp; Paper Glass Manufacturing • Gorakhpur
-            </p>
           </div>
 
           <p
@@ -104,22 +101,14 @@ export default function Hero() {
           {/* Core Size Range Highlight */}
           <div
             data-hero-stagger
-            className="flex items-center gap-4 bg-[#17211d]/90 border border-white/20 rounded-2xl px-4 sm:px-5 py-4 mb-8 sm:mb-9 w-full max-w-md min-w-0"
+            className="flex items-center gap-4 bg-[#17211d]/90 border border-white/20 rounded-2xl px-4 sm:px-5 py-3.5 mb-8 sm:mb-9 w-full max-w-md min-w-0"
           >
             <div className="bg-[#1f6b4f] p-2.5 rounded-xl shrink-0 text-white">
               <CupSoda size={22} />
             </div>
-            <div className="min-w-0">
-              <p className="font-mono text-emerald-300 text-[11px] font-semibold tracking-[0.16em] uppercase">
-                Standard Manufacturing Range
-              </p>
-              <p className="text-white text-lg sm:text-xl font-bold leading-tight mt-0.5">
-                50 ml to 250 ml Paper Cups
-              </p>
-              <p className="text-stone-300 text-xs mt-0.5">
-                Tea, coffee, catering, and cold beverage capacities
-              </p>
-            </div>
+            <p className="text-white text-lg sm:text-xl font-bold leading-tight min-w-0">
+              50 ml to 250 ml Paper Cups
+            </p>
           </div>
 
           {/* Primary Actions */}

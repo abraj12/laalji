@@ -29,18 +29,11 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           data-reveal
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-12"
         >
-          <span className="inline-block font-mono text-[var(--accent)] font-semibold text-xs tracking-[0.2em] uppercase mb-3">
-            Contact Us
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--text-primary)] mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--text-primary)]">
             Direct Factory Enquiries
           </h2>
-          <p className="text-[var(--text-secondary)] text-base sm:text-lg">
-            Ready to request a wholesale quote or discuss custom cup printing?
-            Reach out directly via phone, email, or WhatsApp.
-          </p>
         </div>
 
         <div className="flex flex-col lg:flex-row items-stretch gap-8 lg:gap-10">
