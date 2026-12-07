@@ -1,27 +1,54 @@
 'use client';
 
-import Image from 'next/image';
+import { useEffect, useRef } from 'react';
 import { ArrowRight, CupSoda, Factory, Phone } from 'lucide-react';
 import { PHONE_DISPLAY, PHONE_HREF } from '@/data/catalog';
 import { scrollToSection } from '@/lib/scroll';
 
 export default function Hero() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) {
+      video.pause();
+      return;
+    }
+
+    video.play().catch(() => {});
+  }, []);
+
   return (
     <section
       id="home"
       className="relative min-h-[100svh] flex items-center pt-24 pb-20 sm:pt-28 sm:pb-24 overflow-hidden z-0"
     >
-      {/* Factory Background */}
+      {/* Muted, optimized factory background video */}
       <div className="absolute inset-0 z-[-2]">
-        <Image
-          src="/factory_hero_bg.png"
-          alt="Laalji Associates paper cup manufacturing factory floor in Gorakhpur"
-          fill
-          priority
-          sizes="100vw"
-          quality={75}
-          className="object-cover"
-        />
+        <video
+          ref={videoRef}
+          className="w-full h-full object-cover"
+          poster="/hero-bg-poster.jpg"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/hero-bg.mp4" type="video/mp4" />
+        </video>
       </div>
 
       {/* Scrim for legible foreground typography */}

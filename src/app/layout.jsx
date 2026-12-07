@@ -69,9 +69,9 @@ export const metadata = {
       'Paper cup and disposable paper glass manufacturing factory in Gorakhpur supplying 50 ml to 250 ml cups for wholesale and bulk buyers.',
     images: [
       {
-        url: '/factory_hero_bg.png',
-        width: 1024,
-        height: 1024,
+        url: '/hero-bg-poster.jpg',
+        width: 1280,
+        height: 720,
         alt: 'Laalji Associates paper cup manufacturing facility in Gorakhpur',
       },
     ],
@@ -81,7 +81,7 @@ export const metadata = {
     title: `${BUSINESS_NAME} | Paper Cup Manufacturer in Gorakhpur`,
     description:
       'Disposable paper cup manufacturing in Gorakhpur — 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml wholesale catalogue.',
-    images: ['/factory_hero_bg.png'],
+    images: ['/hero-bg-poster.jpg'],
   },
   robots: {
     index: true,

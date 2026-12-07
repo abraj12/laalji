@@ -28,7 +28,7 @@ export default function StructuredData() {
         '@id': `${SITE_URL}/#organization`,
         name: BUSINESS_NAME,
         url: CANONICAL_HOME_URL,
-        image: `${SITE_URL}/factory_hero_bg.png`,
+        image: `${SITE_URL}/hero-bg-poster.jpg`,
         description:
           'Paper cup and disposable paper glass manufacturing factory in Rajendra Nagar, Gorakhpur, Uttar Pradesh, supplying 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml paper cups for wholesale and bulk orders.',
         telephone: PHONE_DISPLAY,

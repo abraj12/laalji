@@ -14,8 +14,8 @@ const FACILITY_IMAGES = [
     caption: 'Cup Stacking & Conveyor Line',
   },
   {
-    src: '/factory_hero_bg.png',
-    alt: 'Workers operating paper cup machinery on the production floor',
+    src: '/hero-bg-poster.jpg',
+    alt: 'Automated paper cup manufacturing production line floor',
     caption: 'Factory Production Floor',
   },
   {
