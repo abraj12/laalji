@@ -71,15 +71,15 @@ export default function Footer() {
 
           {/* Quick Navigation */}
           <div className="w-full sm:w-[calc(50%-1.25rem)] lg:w-1/4 min-w-0">
-            <h4 className="text-white font-bold text-base mb-5">Quick Links</h4>
+            <h2 className="text-white font-bold text-base mb-5">Quick Links</h2>
             <FooterQuickLinks links={QUICK_LINKS} />
           </div>
 
           {/* Factory Address */}
           <div className="w-full sm:w-[calc(50%-1.25rem)] lg:w-1/4 min-w-0">
-            <h4 className="text-white font-bold text-base mb-5">
+            <h2 className="text-white font-bold text-base mb-5">
               Factory Address
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-4 text-sm list-none p-0 m-0">
               <li className="flex items-start gap-2.5 min-w-0">
                 <MapPin

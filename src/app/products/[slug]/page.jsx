@@ -126,7 +126,7 @@ export default async function ProductDetailPage({ params }) {
               <div className="w-full lg:w-1/2 min-w-0">
                 <div className="flex flex-wrap items-center gap-2.5 mb-4">
                   <span className="inline-flex items-center px-3 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] font-mono text-xs font-bold">
-                    {product.size}
+                    {product.size} ({product.ozApprox})
                   </span>
                   <span className="text-xs font-semibold text-[var(--text-secondary)]">
                     {product.spec}

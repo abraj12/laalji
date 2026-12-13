@@ -45,7 +45,7 @@ export const metadata = {
     template: `%s | ${BUSINESS_NAME}`,
   },
   description:
-    'Laalji Associates manufactures disposable paper cups (50 ml to 250 ml) in Rajendra Nagar, Gorakhpur for tea, coffee, catering & wholesale bulk supply.',
+    'Paper cup manufacturer in Rajendra Nagar, Gorakhpur supplying 50 ml to 250 ml disposable paper cups for tea, coffee and wholesale supply.',
   keywords: [
     'Laalji Associates',
     'paper cup manufacturer in Gorakhpur',

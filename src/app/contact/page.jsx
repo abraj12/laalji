@@ -36,7 +36,7 @@ export const metadata = {
     absolute: 'Contact Laalji Associates | Paper Cup Manufacturer Gorakhpur',
   },
   description:
-    'Contact Laalji Associates in Rajendra Nagar, Gorakhpur for 50 ml–250 ml wholesale paper cup quotes. Call +91 9120222909 or send a direct enquiry.',
+    'Contact Laalji Associates in Rajendra Nagar, Gorakhpur for 50 ml–250 ml wholesale paper cup quotes. Call +91 9120222909 today.',
   alternates: {
     canonical: `${SITE_URL}/contact`,
   },
@@ -72,7 +72,7 @@ export default function ContactPage() {
         pageUrl={`${SITE_URL}/contact`}
         pageId={`${SITE_URL}/contact#webpage`}
         pageName="Contact Laalji Associates | Paper Cup Manufacturer Gorakhpur"
-        pageDescription="Contact Laalji Associates in Rajendra Nagar, Gorakhpur for 50 ml–250 ml wholesale paper cup quotes. Call +91 9120222909 or send a direct enquiry."
+        pageDescription="Contact Laalji Associates in Rajendra Nagar, Gorakhpur for 50 ml–250 ml wholesale paper cup quotes. Call +91 9120222909 today."
         breadcrumbs={breadcrumbs}
         includeFaq
       />

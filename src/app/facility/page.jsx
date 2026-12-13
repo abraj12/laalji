@@ -9,6 +9,7 @@ import {
   CANONICAL_HOME_URL,
   FACILITY_MEDIA,
   OG_IMAGES,
+  PRODUCTS,
   SITE_URL,
 } from '@/data/catalog';
 
@@ -17,7 +18,7 @@ export const metadata = {
     absolute: 'Paper Cup Manufacturing Facility | Laalji Associates',
   },
   description:
-    'Paper cup manufacturing facility at Rajendra Nagar, Gorakhpur producing 50 ml to 250 ml disposable cups with roll feeding, forming & bulk carton packing.',
+    'Paper cup manufacturing facility at Rajendra Nagar, Gorakhpur producing 50 ml to 250 ml disposable cups with automated forming & packing.',
   alternates: {
     canonical: `${SITE_URL}/facility`,
   },
@@ -211,10 +212,26 @@ export default function FacilityPage() {
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                   Operating from Dwarikapuri Colony, Rajendra Nagar, Gorakhnath
                   Road, Gorakhpur (273015), our unit coordinates local pick-up
-                  and commercial wholesale enquiries across Gorakhpur and Uttar
-                  Pradesh Monday through Saturday, 8:00 AM to 7:00 PM.
+                  and commercial wholesale supply across Gorakhpur, Kushinagar,
+                  Deoria, Basti, Maharajganj, Sant Kabir Nagar, Azamgarh, and
+                  Uttar Pradesh Monday through Saturday, 8:00 AM to 7:00 PM.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              {PRODUCTS.map((product) => (
+                <Link
+                  key={product.id}
+                  href={`/products/${product.slug}`}
+                  className="inline-flex items-center gap-1.5 bg-[var(--surface)] hover:bg-[var(--accent-soft)] border border-[var(--border)] rounded-xl px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+                >
+                  <span className="font-mono text-[var(--accent)] font-bold">
+                    {product.size}
+                  </span>
+                  <span>{product.name.replace(product.size, '').trim()}</span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>

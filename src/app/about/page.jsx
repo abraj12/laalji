@@ -28,7 +28,7 @@ export const metadata = {
     absolute: 'About Laalji Associates | Paper Cup Manufacturer in Gorakhpur',
   },
   description:
-    'Learn about Laalji Associates, a disposable paper cup & paper glass manufacturer in Rajendra Nagar, Gorakhpur serving wholesale buyers across 6 sizes.',
+    'Learn about Laalji Associates, a disposable paper cup & paper glass manufacturer in Gorakhpur serving wholesale and commercial buyers.',
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
@@ -151,9 +151,10 @@ export default function AboutPage() {
                   </p>
                   <p>
                     All orders and bulk pricing enquiries are handled directly by
-                    our team via phone, email, or WhatsApp so buyers can confirm
-                    current stock availability, suitable capacities, and bulk
-                    terms before ordering.
+                    our team via phone, email, or WhatsApp for buyers across
+                    Gorakhpur, Kushinagar, Deoria, Basti, Maharajganj, Sant
+                    Kabir Nagar, Azamgarh, and wider Uttar Pradesh so you can
+                    confirm current stock availability and bulk terms directly.
                   </p>
                 </div>
               </div>

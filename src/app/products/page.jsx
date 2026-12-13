@@ -33,7 +33,7 @@ export const metadata = {
     absolute: 'Disposable Paper Cups 50ml–250ml | Laalji Associates',
   },
   description:
-    'Wholesale disposable paper cups in 50 ml, 80 ml, 100 ml, 150 ml, 210 ml & 250 ml sizes from Laalji Associates, Gorakhpur for tea, coffee & events.',
+    'Wholesale 50 ml, 80 ml, 100 ml, 150 ml, 210 ml & 250 ml paper cups from Laalji Associates, Gorakhpur for tea, coffee and catering.',
   alternates: {
     canonical: `${SITE_URL}/products`,
   },
@@ -58,34 +58,40 @@ export const metadata = {
 
 const SELECTION_GUIDE = [
   {
-    size: '50 ml',
+    size: '50 ml (~1.7 oz)',
+    slug: '50ml-espresso-paper-cup',
     product: 'Espresso & Tasting Paper Cup',
     guidance: 'Espresso shots, beverage samples, small tasting portions',
   },
   {
-    size: '80 ml',
+    size: '80 ml (~2.7 oz)',
+    slug: '80ml-tea-chai-paper-cup',
     product: 'Tea / Chai Paper Cup',
     guidance: 'Everyday tea and chai servings at stalls, offices, and kiosks',
   },
   {
-    size: '100 ml',
+    size: '100 ml (~3.4 oz)',
+    slug: '100ml-coffee-paper-glass',
     product: 'Coffee Paper Glass',
     guidance: 'Measured coffee servings, café counters, office hospitality',
   },
   {
-    size: '150 ml',
+    size: '150 ml (~5 oz)',
+    slug: '150ml-beverage-paper-cup',
     product: 'Beverage Paper Cup',
     guidance: 'Medium beverage portions, water service, casual gatherings',
   },
   {
-    size: '210 ml',
+    size: '210 ml (~7 oz)',
+    slug: '210ml-catering-paper-cup',
     product: 'Catering Paper Cup',
     guidance: 'Larger catering servings, restaurants, functions, and events',
   },
   {
-    size: '250 ml',
+    size: '250 ml (~8.5 oz)',
+    slug: '250ml-cold-drink-juice-paper-cup',
     product: 'Cold Drink & Juice Paper Cup',
-    guidance: 'Large cold drinks, fresh juices, and tall beverage service',
+    guidance: 'Large cold drinks, fresh juices, lassi, and tall beverage service',
   },
 ];
 
@@ -161,7 +167,7 @@ export default function ProductsPage() {
                     <div className="min-w-0">
                       <div className="flex items-center justify-between gap-2 mb-4">
                         <span className="inline-flex items-center px-3 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] font-mono text-xs font-semibold">
-                          {product.size}
+                          {product.size} ({product.ozApprox})
                         </span>
                         <span className="text-xs font-medium text-[var(--text-secondary)]">
                           {product.spec}
@@ -253,21 +259,35 @@ export default function ProductsPage() {
 
             <div className="flex flex-col gap-3 mb-5">
               {SELECTION_GUIDE.map((row) => (
-                <div
+                <Link
                   key={row.size}
-                  className="bg-[var(--catalogue-bg)] rounded-xl p-4 sm:px-6 border border-[var(--border)] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6"
+                  href={`/products/${row.slug}`}
+                  className="bg-[var(--catalogue-bg)] hover:bg-[var(--accent-soft)] rounded-xl p-4 sm:px-6 border border-[var(--border)] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 transition-colors group"
                 >
-                  <span className="font-mono font-bold text-sm text-[var(--accent)] sm:w-24 shrink-0">
+                  <span className="font-mono font-bold text-sm text-[var(--accent)] sm:w-36 shrink-0">
                     {row.size}
                   </span>
-                  <span className="font-bold text-sm sm:text-base text-[var(--text-primary)] sm:w-64 shrink-0">
+                  <span className="font-bold text-sm sm:text-base text-[var(--text-primary)] group-hover:text-[var(--accent)] sm:w-64 shrink-0 transition-colors">
                     {row.product}
                   </span>
                   <span className="text-sm text-[var(--text-secondary)] flex-1 min-w-0">
                     {row.guidance}
                   </span>
-                </div>
+                </Link>
               ))}
+            </div>
+
+            <div className="bg-[var(--catalogue-bg)] rounded-2xl p-5 sm:p-6 border border-[var(--border)] mb-5">
+              <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">
+                Custom Branded Paper Cup Printing
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Alongside ready stock prints, cafés, restaurants, beverage brands,
+                and caterers can contact our Rajendra Nagar, Gorakhpur desk to
+                enquire about custom logo-printed paper cups across standard
+                capacities. Share your artwork requirements and volume estimate
+                for current batch feasibility and direct pricing.
+              </p>
             </div>
 
             <p className="inline-flex items-start gap-2 text-xs text-[var(--text-secondary)]">

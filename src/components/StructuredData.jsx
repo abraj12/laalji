@@ -4,10 +4,12 @@ import {
   BUSINESS_GEO,
   BUSINESS_NAME,
   CANONICAL_HOME_URL,
+  DIRECTIONS_URL,
   EMAIL_ADDRESS,
   OG_IMAGES,
   PHONE_DISPLAY,
   PRODUCTS,
+  SERVICE_AREAS,
   SITE_URL,
   WORKING_HOURS,
 } from '@/data/catalog';
@@ -35,15 +37,22 @@ export default function StructuredData({
       },
     },
     {
-      '@type': 'LocalBusiness',
+      '@type': ['LocalBusiness', 'Organization'],
       '@id': `${SITE_URL}/#organization`,
       name: BUSINESS_NAME,
       url: CANONICAL_HOME_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/favicon-512x512.png`,
+        width: 512,
+        height: 512,
+      },
       image: `${SITE_URL}${OG_IMAGES.home.url}`,
       description:
         'Paper cup and disposable paper glass manufacturing factory in Rajendra Nagar, Gorakhpur, Uttar Pradesh, supplying 50 ml, 80 ml, 100 ml, 150 ml, 210 ml, and 250 ml paper cups for wholesale and bulk orders.',
       telephone: PHONE_DISPLAY,
       email: EMAIL_ADDRESS,
+      hasMap: DIRECTIONS_URL,
       address: {
         '@type': 'PostalAddress',
         streetAddress: BUSINESS_ADDRESS.streetAddress,
@@ -65,10 +74,10 @@ export default function StructuredData({
           closes: WORKING_HOURS.closes,
         },
       ],
-      areaServed: [
-        { '@type': 'City', name: 'Gorakhpur' },
-        { '@type': 'State', name: 'Uttar Pradesh' },
-      ],
+      areaServed: SERVICE_AREAS.map((area) => ({
+        '@type': area === 'Uttar Pradesh' ? 'State' : 'City',
+        name: area,
+      })),
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: PHONE_DISPLAY,

@@ -1,4 +1,4 @@
-import { CANONICAL_HOME_URL, PRODUCTS, SITE_URL } from '@/data/catalog';
+import { PRODUCTS, SITE_URL } from '@/data/catalog';
 
 export default function sitemap() {
   const now = new Date();
@@ -12,7 +12,7 @@ export default function sitemap() {
 
   return [
     {
-      url: CANONICAL_HOME_URL,
+      url: SITE_URL,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1,

@@ -81,7 +81,7 @@ export default function Products() {
                   <div className="min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span className="inline-flex items-center px-3 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] font-mono text-xs font-semibold tracking-wide">
-                        {product.size}
+                        {product.size} ({product.ozApprox})
                       </span>
                       <span className="text-xs font-medium text-[var(--text-secondary)]">
                         {product.spec}
